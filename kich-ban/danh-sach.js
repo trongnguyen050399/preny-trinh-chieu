@@ -50,6 +50,7 @@ window.DANH_SACH = [
   { kb: 'vat-tu-tuoi-tc', ten: 'Vật tư tưới công nghệ cao', loai: 'tmdt', icon: '💦', bai2: 'vat-tu-tuoi-tc' },
   { kb: 'hat-giong-tc', ten: 'Hạt giống, cây giống', loai: 'tmdt', icon: '🌱', bai2: 'hat-giong-tc' },
   { kb: 'thuoc-thu-y-tc', ten: 'Thuốc thú y gia cầm', loai: 'tmdt', icon: '🐔', bai2: 'thuoc-thu-y-tc' },
+  { kb: 'kinh-mat-tc', ten: 'Kính mắt nhiều mã sản phẩm', loai: 'tmdt', icon: '👓', bai2: 'kinh-mat-tc' },
   { kb: 'tham-my-spa-tc', ten: 'Thẩm mỹ, Spa', loai: 'cnn', icon: '✨', bai2: 'tham-my-vien' },
   { kb: 'lam-banh-tc', ten: 'Khóa học làm bánh', loai: 'cnn', icon: '🎂', bai2: 'lam-banh-tc' },
   { kb: 'nha-di-dong-tc', ten: 'Nhà di động, resort', loai: 'cnn', icon: '🏕️', bai2: 'nha-di-dong-tc' },
