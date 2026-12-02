@@ -78,6 +78,7 @@ window.DANH_SACH = [
   { kb: 'to-chuc-su-kien-tc', ten: 'Dịch vụ tổ chức sự kiện', loai: 'cnn', icon: '🎉', bai2: 'to-chuc-su-kien-tc' },
   { kb: 'xe-hoi-tc', ten: 'Showroom xe hơi (mời lái thử)', loai: 'cnn', icon: '🚘', bai2: 'xe-hoi-tc' },
   { kb: 'truong-lien-cap-tc', ten: 'Trường liên cấp song ngữ (Mầm non – Lớp 12)', loai: 'cnn', icon: '🎒', bai2: 'truong-lien-cap-tc' },
+  { kb: 'vat-ly-tri-lieu-tc', ten: 'Vật lý trị liệu', loai: 'cnn', icon: '💆', bai2: 'vat-ly-tri-lieu-tc' },
 
   // Tạm ẩn — đã có video, sẽ làm lại bản trình chiếu từng ngành
   { kb: 'du-lich-luu-tru-tc', ten: 'Du lịch, lưu trú', loai: 'tmdt', icon: '🏝️', bai2: 'du-lich-luu-tru-tc', hien: false },   // 23/11/2026 người dùng bỏ, tách thành tour-du-lich-tc + homestay-tc
