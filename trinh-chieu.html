@@ -8,7 +8,7 @@
 <script>try { if (localStorage.getItem('preny-giao-dien') === 'sang') document.documentElement.classList.add('sang'); } catch (e) {}</script>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="trinh-chieu.css?v=202612021022">
+<link rel="stylesheet" href="trinh-chieu.css?v=202612021029">
 </head>
 <body>
 <!-- Trang trình chiếu: menu chọn ngành → 6 slide mở đầu → demo AI chat (index.html nhúng bên dưới).
@@ -18,7 +18,7 @@
 
   <div class="topbar">
     <img class="tlogo" src="assets/img/logo-white.png" alt="Preny">
-    <div class="tright"><span id="kbName"></span><span id="counter"></span><button id="btnHide" class="tb-btn" title="Ẩn / hiện slide trong phiên này (phím S)"><i data-i="eyeoff"></i></button><button id="btnTheme" class="tb-btn tb-theme" title="Đổi slide sáng / tối (phím T)"><i data-i="sun"></i></button></div>
+    <div class="tright"><button id="btnTN" class="tb-tn" title="Mở nhanh tính năng để demo cho khách (phím G)"></button><span id="kbName"></span><span id="counter"></span><button id="btnHide" class="tb-btn" title="Ẩn / hiện slide trong phiên này (phím S)"><i data-i="eyeoff"></i></button><button id="btnTheme" class="tb-btn tb-theme" title="Đổi slide sáng / tối (phím T)"><i data-i="sun"></i></button></div>
   </div>
 
   <!-- ============ MENU ============ -->
@@ -32,7 +32,7 @@
       <div class="m-filters" id="mFilters"></div>
     </div>
     <div class="m-list" id="mList"><div class="m-grid" id="mGrid"></div><div class="m-empty" id="mEmpty">Không tìm thấy ngành phù hợp</div></div>
-    <div class="m-keys">Gõ để tìm · <b>↑ ↓ ← →</b> chọn · <b>Enter</b> mở · Khi trình chiếu: <b>→</b> tiếp · <b>←</b> lùi · <b>F</b> toàn màn hình · <b>S</b> ẩn slide · <b>M</b> về menu</div>
+    <div class="m-keys">Gõ để tìm · <b>↑ ↓ ← →</b> chọn · <b>Enter</b> mở · Khi trình chiếu: <b>→</b> tiếp · <b>←</b> lùi · <b>F</b> toàn màn hình · <b>S</b> ẩn slide · <b>G</b> tính năng · <b>M</b> về menu</div>
   </section>
 
   <!-- ============ CÁC SLIDE (slide có data-loai chỉ hiện cho loại ngành đó; data-need: chỉ hiện khi kịch bản có dữ liệu đó) ============ -->
@@ -461,15 +461,23 @@
     <div class="hp-list" id="hpList"></div>
     <div class="hp-f"><button id="hpAll">Hiện lại tất cả</button><small>Chỉ áp dụng trên tab trình duyệt này: tải lại trang vẫn giữ, đóng tab là hết. Đồng nghiệp mở ở máy khác không bị ảnh hưởng.</small></div>
   </div>
+  <!-- Popup "Tính năng" (nút góc trên phải hoặc phím G): vào thẳng bảng giá, các tính năng demo khi khách hỏi. Xem tinh-nang.js -->
+  <div class="tnp" id="tnPop">
+    <div class="tnp-box">
+      <div class="tnp-h"><div class="tnp-tt"><button class="tnp-back" hidden></button><b id="tnTitle">Tính năng</b></div><button class="tnp-x" title="Đóng (Esc)">✕</button></div>
+      <div class="tnp-body" id="tnBody"></div>
+    </div>
+  </div>
 </div>
 
 <iframe id="demo" title="Demo AI chat" allow="autoplay; fullscreen"></iframe>
 
 <!-- Mã phiên bản ?v=…: đổi mỗi lần đẩy lên mạng (preny-demo/doi-phien-ban.sh) để trình duyệt không dùng file cũ trong bộ nhớ đệm -->
-<script>window.PRENY_V = '202612021022';</script>
-<script src="kich-ban/danh-sach.js?v=202612021022"></script>
-<script src="assets/offline.js?v=202612021022"></script>
-<script src="demo-doc.js?v=202612021022"></script>
-<script src="trinh-chieu.js?v=202612021022"></script>
+<script>window.PRENY_V = '202612021029';</script>
+<script src="kich-ban/danh-sach.js?v=202612021029"></script>
+<script src="assets/offline.js?v=202612021029"></script>
+<script src="demo-doc.js?v=202612021029"></script>
+<script src="trinh-chieu.js?v=202612021029"></script>
+<script src="tinh-nang.js?v=202612021029"></script>
 </body>
 </html>
