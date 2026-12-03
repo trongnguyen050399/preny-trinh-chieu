@@ -82,6 +82,7 @@ window.DANH_SACH = [
   { kb: 'vat-ly-tri-lieu-tc', ten: 'Vật lý trị liệu', loai: 'cnn', icon: '💆', bai2: 'vat-ly-tri-lieu-tc' },
   { kb: 'vat-lieu-xay-dung-tc', ten: 'Vật liệu xây dựng', loai: 'cnn', icon: '🧱', bai2: 'vat-lieu-xay-dung-tc' },
   { kb: 'hinh-xam-tc', ten: 'Hình xăm (tattoo)', loai: 'cnn', icon: '🖋️', bai2: 'hinh-xam-tc' },
+  { kb: 'tu-van-du-hoc-tc', ten: 'Tư vấn du học', loai: 'cnn', icon: '✈️', bai2: 'tu-van-du-hoc-tc' },
 
   // Tạm ẩn — đã có video, sẽ làm lại bản trình chiếu từng ngành
   { kb: 'du-lich-luu-tru-tc', ten: 'Du lịch, lưu trú', loai: 'tmdt', icon: '🏝️', bai2: 'du-lich-luu-tru-tc', hien: false },   // 23/11/2026 người dùng bỏ, tách thành tour-du-lich-tc + homestay-tc
