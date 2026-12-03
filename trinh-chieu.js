@@ -476,6 +476,18 @@
     I.innerHTML = `<div class="scr">${phoneHead('Đang hoạt động', 'Preny AI')}<div class="msgs">${sq2.html}</div></div>`;
   }
 
+  // --- Slide khách hỏi làm theo yêu cầu (deck.theoYeuCau, thêm 03/12/2026): mỗi lần bấm 1 tin, {don:true} bật phiếu yêu cầu bên phải ---
+  function renderYC() {
+    const c = D.theoYeuCau, M = $('#ycMsgs'); if (!c || !M) return;
+    const s0 = chatSeq([{ sep: c.gio || 'Khách hỏi làm theo yêu cầu' }], { ts: 0, t0: 500 });
+    const sq = chatSteps(c.chat, 1, { lead: c.lead });
+    M.innerHTML = s0.html + sq.html; paint(M);
+    const P = $('#ycDon'); P.innerHTML = leadPanel(c.lead, 0);
+    P.dataset.t = 0; P.dataset.f = sq.marks.don || sq.last; paint(P);
+    const rows = $$('#vDeck .syc .cbf');
+    [1, sq.marks.ai2 || sq.marks.ai1, sq.marks.don].forEach((f, i) => { if (rows[i] && f) { rows[i].dataset.t = 0; rows[i].dataset.ts = f; } });
+  }
+
   // --- Slide 50%: vẽ đúng 2 cột khoanh đỏ trên trang Thống kê Preny (ảnh người dùng gửi, 8 ngày) ---
   const S50 = { moi: [17, 37, 51, 62, 46, 37, 62, 47], cu: [23, 44, 30, 23, 29, 23, 40, 31] };
   function renderS50() {
@@ -562,7 +574,7 @@
     loai = (it && it.loai) || 'tmdt';
     const K = window.KICH_BAN || {};
     D = Object.assign({ shop: K.shop }, K.deck || {});
-    bind(); renderPipe(); renderTags(); renderDash(); renderBot(); renderS50(); renderCapi(); renderAfter(); layoutFeats(); applyType(loai);
+    bind(); renderPipe(); renderTags(); renderDash(); renderBot(); renderYC(); renderS50(); renderCapi(); renderAfter(); layoutFeats(); applyType(loai);
     typeSlides = ALL.filter(s => (!s.dataset.loai || s.dataset.loai === loai) && (!s.dataset.need || get(D, s.dataset.need) != null));
     applyHidden();
     fitF5(); if (document.fonts) document.fonts.ready.then(fitF5);

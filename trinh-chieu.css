@@ -649,6 +649,10 @@ body.menu-on .hp, body.demo-on .hp { display: none; }
 .scb .mb, .sas .mb { font-size: 20px; padding: 12px 18px; }
 .scb .msgs, .sas .msgs { gap: 10px; padding: 14px 20px 22px; }
 .scb .mpill, .sas .mpill { font-size: 17px; }
+.syc .mb { font-size: 20px; padding: 12px 18px; }
+.syc .msgs { gap: 10px; padding: 14px 20px 22px; }
+.syc .mpill { font-size: 17px; }
+.syc .mpic img { width: 210px; height: 210px; }
 
 /* ---------- Bố cục chung slide chatbot + after sale: trái ý chính, giữa điện thoại, phải màn hình bật thêm ---------- */
 .cb-left { position: absolute; left: 110px; top: 150px; width: 610px; }

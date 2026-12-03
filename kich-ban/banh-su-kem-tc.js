@@ -82,6 +82,36 @@
           ai: 'Dạ ảnh chị gửi là **tháp su kem sinh nhật**, bên em nhận làm từ **25 cái**, giá **12.000đ/cái**, trang trí theo chủ đề miễn phí ạ. Chị muốn đặt **bao nhiêu cái**, giao ngày nào ạ?',
         },
       },
+      // Slide "Khách hỏi làm theo yêu cầu" (người dùng thêm 03/12/2026): khách gửi ảnh mẫu tháp su, muốn chủ đề + tên bé
+      // → AI báo giá theo cái, hỏi số lượng, ngày giờ, vị, tên, màu → xin SĐT + địa chỉ → phiếu chuyển thợ bánh phác mẫu cho khách duyệt.
+      theoYeuCau: {
+        nhan: 'Làm theo yêu cầu',
+        h2: 'Khách hỏi<br><span class="grad">làm theo yêu cầu</span>,<br>AI hỏi đủ ý,<br>chuyển thợ bánh',
+        y: [['Xem ảnh mẫu khách gửi', 'Biết khách muốn tháp su kiểu nào'],
+            ['Hỏi đủ ý để làm bánh', 'Số lượng, ngày giờ, vị, chủ đề, tên bé'],
+            ['Ghi phiếu, chuyển thợ bánh', 'Thợ phác mẫu, khách duyệt rồi mới làm']],
+        gio: 'Khách gửi ảnh mẫu lúc 21:15',
+        chat: [
+          { anh: L(IMG['thap-su-2']) },
+          { kh: 'Shop làm tháp su như hình này cho sinh nhật bé 5 tuổi đc ko, chủ đề khủng long, có ghi tên bé' },
+          { ai: 'Dạ được chị ạ 🥰 Bên em **nhận làm tháp su theo yêu cầu** từ **25 cái**, giá **12.000đ/cái**, trang trí chủ đề và **ghi tên bé** miễn phí ạ. Chị cần **bao nhiêu cái**, giao **ngày giờ nào** ạ?' },
+          { kh: '40 cái, giao 5h chiều T7 12/12. Làm nhân dâu đc ko e, bé thích dâu' },
+          { ai: 'Dạ nhân dâu bên em làm được ạ. Chị cho em **tên bé** và **màu chủ đạo** chị thích, thợ bánh sẽ phác mẫu gửi chị **duyệt trước khi làm** nha.' },
+          { kh: 'Bé tên Bin, màu xanh lá nha' },
+          { ai: 'Dạ em ghi lại: tháp su **40 cái nhân dâu**, khủng long xanh lá, ghi tên **Bin**, giao **17h thứ Bảy 12/12**. Chị gửi em **SĐT và địa chỉ** giao nha.' },
+          { kh: 'Thảo, 0938 615 204, 45 Phan Xích Long, Phú Nhuận' },
+          { don: true },
+          { ok: true },
+        ],
+        lead: {
+          ten: 'Chị Thảo', sdt: '0938 615 204',
+          nhuCau: 'Tháp su **40 cái nhân dâu** · khủng long **xanh lá**, ghi tên **Bin**\nGiao: 45 Phan Xích Long, Phú Nhuận',
+          the: [['FB · Tháp su sinh nhật', 'ng'], ['#LamTheoYeuCau', 'qt'], ['#SinhNhatBe', 'qt'], ['Đã cho SĐT', 'ht']],
+          lichNhan: 'Ngày giao', lich: ['Giao tháp su', '17:00 · thứ Bảy 12/12'],
+          sale: 'Thợ bánh Ngọc Tú', nut: 'Chuyển cho thợ bánh', xong: 'Đã chuyển thợ bánh phác mẫu',
+          okTieuDe: 'Đã ghi phiếu, chuyển thợ bánh',
+        },
+      },
       afterSale: {
         loi: 'Cảm ơn chị My đã đặt bánh ở Su Kem Bông Mây 💛 Khách đặt su kem bên em hay lấy thêm mấy món này ạ:',
         sp: [
