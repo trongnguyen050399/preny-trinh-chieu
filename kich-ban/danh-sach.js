@@ -53,6 +53,7 @@ window.DANH_SACH = [
   { kb: 'kinh-mat-tc', ten: 'Kính mắt nhiều mã sản phẩm', loai: 'tmdt', icon: '👓', bai2: 'kinh-mat-tc' },
   { kb: 'quat-tran-tc', ten: 'Quạt trần', loai: 'tmdt', icon: '🌀', bai2: 'quat-tran-tc' },
   { kb: 'banh-su-kem-tc', ten: 'Bánh su kem (giao tận nơi)', loai: 'tmdt', icon: '🧁', bai2: 'banh-su-kem-tc' },
+  { kb: 'tam-chong-chay-tc', ten: 'Tấm chống cháy (chốt đơn luôn)', loai: 'tmdt', icon: '🧯', bai2: 'tam-chong-chay-tc' },
   { kb: 'tham-my-spa-tc', ten: 'Thẩm mỹ, Spa', loai: 'cnn', icon: '✨', bai2: 'tham-my-vien' },
   { kb: 'lam-banh-tc', ten: 'Khóa học làm bánh', loai: 'cnn', icon: '🎂', bai2: 'lam-banh-tc' },
   { kb: 'nha-di-dong-tc', ten: 'Nhà di động, resort', loai: 'cnn', icon: '🏕️', bai2: 'nha-di-dong-tc' },
@@ -83,6 +84,7 @@ window.DANH_SACH = [
   { kb: 'vat-lieu-xay-dung-tc', ten: 'Vật liệu xây dựng', loai: 'cnn', icon: '🧱', bai2: 'vat-lieu-xay-dung-tc' },
   { kb: 'hinh-xam-tc', ten: 'Hình xăm (tattoo)', loai: 'cnn', icon: '🖋️', bai2: 'hinh-xam-tc' },
   { kb: 'tu-van-du-hoc-tc', ten: 'Tư vấn du học', loai: 'cnn', icon: '✈️', bai2: 'tu-van-du-hoc-tc' },
+  { kb: 'tam-chong-chay-si-tc', ten: 'Tấm chống cháy (số lượng lớn, chuyển sale)', loai: 'cnn', icon: '🏭', bai2: 'tam-chong-chay-si-tc' },
 
   // Tạm ẩn — đã có video, sẽ làm lại bản trình chiếu từng ngành
   { kb: 'du-lich-luu-tru-tc', ten: 'Du lịch, lưu trú', loai: 'tmdt', icon: '🏝️', bai2: 'du-lich-luu-tru-tc', hien: false },   // 23/11/2026 người dùng bỏ, tách thành tour-du-lich-tc + homestay-tc
