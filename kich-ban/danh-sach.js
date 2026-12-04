@@ -90,6 +90,7 @@ window.DANH_SACH = [
   { kb: 'tu-van-du-hoc-tc', ten: 'Tư vấn du học', loai: 'cnn', icon: '✈️', bai2: 'tu-van-du-hoc-tc' },
   { kb: 'tam-chong-chay-si-tc', ten: 'Tấm chống cháy (số lượng lớn, chuyển sale)', loai: 'cnn', icon: '🏭', bai2: 'tam-chong-chay-si-tc' },
   { kb: 'spa-dong-y-tc', ten: 'Spa đông y (châm cứu, massage thảo mộc, giác hơi)', loai: 'cnn', icon: '🪷', bai2: 'spa-dong-y-tc' },
+  { kb: 'gym-tc', ten: 'Phòng gym (tập thử, gia hạn thẻ hội viên)', loai: 'cnn', icon: '🏋️', bai2: 'gym-tc' },
 
   // Tạm ẩn — đã có video, sẽ làm lại bản trình chiếu từng ngành
   { kb: 'du-lich-luu-tru-tc', ten: 'Du lịch, lưu trú', loai: 'tmdt', icon: '🏝️', bai2: 'du-lich-luu-tru-tc', hien: false },   // 23/11/2026 người dùng bỏ, tách thành tour-du-lich-tc + homestay-tc
