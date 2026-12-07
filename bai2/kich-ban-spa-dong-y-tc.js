@@ -15,7 +15,7 @@ window.VN_KB = {
   ketSub: 'Để AI tư vấn liệu trình đông y và mời khách tới buổi trải nghiệm đầu tiên',
   shop: { ten: 'Đông Y Mộc Lan', av: 'ML', mau: '#92400E', sub: 'Thường trả lời ngay' },
   anh: {
-    'quang-cao': '../assets/img/u/1775133262667-316bd4d9e5b5_800x800.jpg',   // massage túi chườm thảo mộc (ảnh quảng cáo)
+    'quang-cao': '../assets/img/u/1639162906614-0603b0ae95fd_800x800.jpg',   // massage vai gáy trên giường spa (ảnh quảng cáo, đổi 07/12/2026)
     'giac-hoi': '../assets/img/u/1745327883389-17150e99dcf7_800x800.jpg',    // giác hơi trên lưng
     'giac-hoi-2': '../assets/img/u/1598555748505-ccca0d9b9f7b_800x800.jpg',  // nhiều cốc giác hơi
     'giac-hoi-3': '../assets/img/u/1740689593879-b44e3eeaef31_800x800.jpg',  // kỹ thuật viên đặt cốc giác hơi
@@ -28,7 +28,7 @@ window.VN_KB = {
     'phong': '../assets/img/u/1787651343620-8d5303006ecb_800x800.jpg',       // phòng massage, giường trải khăn
     'xong': '../assets/img/u/1761470575018-135c213340eb_800x800.jpg',        // phòng xông hơi
     'massage-vai': '../assets/img/u/1741522509438-a120c0bb5e88_800x800.jpg', // massage vai lưng
-    'massage-2': '../assets/img/u/1639162906614-0603b0ae95fd_800x800.jpg',   // massage lưng ở spa
+    'massage-2': '../assets/img/u/1775133262667-316bd4d9e5b5_800x800.jpg',   // chườm túi thảo mộc lên vai (ảnh quảng cáo cũ)
     'da-nong': '../assets/img/u/1600334129128-685c5582fd35_800x800.jpg',     // massage đá nóng
     'hoa-kho': '../assets/img/u/1778423618436-75f7620ebd10_800x800.jpg',     // nụ hoa hồng khô, thảo mộc
     'tra-thao-moc': '../assets/img/u/1567922045116-2a00fae2ed03_800x800.jpg',// chén nước thảo mộc giữa lá xanh

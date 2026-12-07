@@ -13,7 +13,7 @@
 (function () {
   const L = id => 'assets/img/u/' + id + '_800x800.jpg';
   const IMG = {
-    'quang-cao': '1775133262667-316bd4d9e5b5',   // massage túi chườm thảo mộc (ảnh quảng cáo)
+    'quang-cao': '1639162906614-0603b0ae95fd',   // massage vai gáy trên giường spa (ảnh quảng cáo, đổi 07/12/2026)
     'giac-hoi': '1745327883389-17150e99dcf7',    // giác hơi trên lưng
     'giac-hoi-2': '1598555748505-ccca0d9b9f7b',  // nhiều cốc giác hơi
     'giac-hoi-3': '1740689593879-b44e3eeaef31',  // kỹ thuật viên đặt cốc giác hơi
@@ -26,7 +26,7 @@
     'phong': '1787651343620-8d5303006ecb',       // phòng massage
     'xong': '1761470575018-135c213340eb',        // phòng xông hơi
     'massage-vai': '1741522509438-a120c0bb5e88', // massage vai lưng
-    'massage-2': '1639162906614-0603b0ae95fd',   // massage lưng ở spa
+    'massage-2': '1775133262667-316bd4d9e5b5',   // chườm túi thảo mộc lên vai (ảnh quảng cáo cũ)
     'da-nong': '1600334129128-685c5582fd35',     // massage đá nóng
     'hoa-kho': '1778423618436-75f7620ebd10',     // nụ hoa hồng khô, thảo mộc
     'tra-thao-moc': '1567922045116-2a00fae2ed03',// chén nước thảo mộc
