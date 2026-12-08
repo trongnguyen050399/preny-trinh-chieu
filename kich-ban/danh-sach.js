@@ -61,6 +61,7 @@ window.DANH_SACH = [
   { kb: 'bia-noi-dia-trung-tc', ten: 'Bia nội địa Trung (bán thùng, combo)', loai: 'tmdt', icon: '🍺', bai2: 'bia-noi-dia-trung-tc' },
   { kb: 'da-quy-tc', ten: 'Đá quý (mặt thạch anh tóc tự nhiên)', loai: 'tmdt', icon: '💎', bai2: 'da-quy-tc' },
   { kb: 'balo-tc', ten: 'Balo (laptop, công tác, du lịch)', loai: 'tmdt', icon: '🎒', bai2: 'balo-tc' },
+  { kb: 'dieu-hoa-tc', ten: 'Máy điều hòa (chốt đơn, mời lên showroom)', loai: 'tmdt', icon: '❄️', bai2: 'dieu-hoa-tc' },
   { kb: 'tham-my-spa-tc', ten: 'Thẩm mỹ, Spa', loai: 'cnn', icon: '✨', bai2: 'tham-my-vien' },
   { kb: 'lam-banh-tc', ten: 'Khóa học làm bánh', loai: 'cnn', icon: '🎂', bai2: 'lam-banh-tc' },
   { kb: 'nha-di-dong-tc', ten: 'Nhà di động, resort', loai: 'cnn', icon: '🏕️', bai2: 'nha-di-dong-tc' },
