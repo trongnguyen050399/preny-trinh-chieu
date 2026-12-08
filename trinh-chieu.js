@@ -85,7 +85,7 @@
     const q = norm(search.value);
     shown = LIST.filter(x => (filter === 'all' || x.loai === filter) && (!q || norm(x.ten).includes(q) || norm(LOAI[x.loai]).includes(q)));
     sel = Math.min(sel, Math.max(0, shown.length - 1));
-    grid.innerHTML = shown.map((x, i) => `<button class="mc glass" style="--i:${i}" data-kb="${x.kb}"><span class="mi">${x.icon || '💬'}</span>`
+    grid.innerHTML = shown.map((x, i) => `<button class="mc glass${x.moi ? ' moi' : ''}" style="--i:${i}" data-kb="${x.kb}">${x.moi ? '<span class="m-new">✦ Mẫu mới</span>' : ''}<span class="mi">${x.icon || '💬'}</span>`
       + `<span><span class="mt">${x.ten.replace(/ (\S+)$/, ' $1')}</span><span class="mg ${x.loai}" data-loai="${x.loai}" title="${filter === x.loai ? 'Bấm để hiện lại tất cả ngành' : 'Bấm để lọc ngành ' + (LOAI[x.loai] || '')}">${LOAI[x.loai] || ''}</span></span>`
       + `</button>`).join('');
     empty.classList.toggle('on', !shown.length);
@@ -119,6 +119,7 @@
   let bchKb = null, bchSel = 0;
   function open1(k) {
     const it = LIST.find(x => x.kb === k);
+    if (it && it.moi) { location.href = 'moi/index.html#kb=' + encodeURIComponent(it.moi); return; }   // mẫu thuyết trình mới (thử nghiệm 08/12/2026)
     if (!it || !it.bai2) return choose(k);
     bchKb = it; bchSel = 0;
     bch.innerHTML = `<div class="bch-box glass"><div class="bch-t"><span class="mi">${it.icon || '💬'}</span><div><small>Chọn bài thuyết trình</small><b>${it.ten}</b></div></div>

@@ -4,6 +4,9 @@
    kb: file kịch bản chat dùng khi trình chiếu (kich-ban/<kb>.js).
    hien: false = tạm ẩn khỏi menu (đang làm lại từng ngành một). Bật lại: xóa "hien: false". */
 window.DANH_SACH = [
+  // Mẫu thuyết trình mới (thử nghiệm 08/12/2026): mở trang moi/#kb=<moi>, thẻ trên menu màu xanh ngọc
+  { kb: 'moi-thoi-trang', ten: 'Thời trang · Mẫu thuyết trình mới', loai: 'tmdt', icon: '👗', moi: 'thoi-trang' },
+  { kb: 'moi-tham-my-vien', ten: 'Thẩm mỹ viện · Mẫu thuyết trình mới', loai: 'cnn', icon: '✨', moi: 'tham-my-vien' },
   { kb: 'thoi-trang-tc', ten: 'Thời trang', loai: 'tmdt', icon: '👕', bai2: 'yame' },
   { kb: 'thiet-bi-ve-sinh-tc', ten: 'Thiết bị vệ sinh', loai: 'tmdt', icon: '🚽', bai2: 'thiet-bi-ve-sinh-tc' },
   { kb: 've-sinh-o-to-tc', ten: 'Dung dịch vệ sinh ô tô', loai: 'tmdt', icon: '🚗', bai2: 've-sinh-o-to-tc' },

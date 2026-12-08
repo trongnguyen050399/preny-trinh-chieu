@@ -1322,3 +1322,11 @@ body.menu-on #btnTN, body.demo-on #btnTN { display: none; }
 .bg-c li i svg { width: 22px; height: 22px; }
 .bg-c h4 { margin: 14px 0 10px; padding-top: 12px; border-top: 1px solid #EEEAF6; font-size: 18px; font-weight: 700; color: #1E1B2E; }
 .bg-note { margin-top: 18px; text-align: center; font-size: 15px; color: #9C97AE; }
+
+/* Mẫu thuyết trình mới (thử nghiệm 08/12/2026): thẻ menu màu xanh ngọc, mở trang moi/ */
+.mc.moi { border-color: rgba(52, 211, 153, .55); background: linear-gradient(140deg, rgba(16, 185, 129, .22), rgba(14, 165, 233, .16)); }
+.mc.moi .mi { background: linear-gradient(140deg, #10B981, #0EA5E9); border-color: rgba(255, 255, 255, .3); }
+.mc.moi:hover, .mc.moi.sel { border-color: #34D399; box-shadow: 0 0 0 1px rgba(52, 211, 153, .5), 0 24px 70px rgba(16, 185, 129, .3); }
+.mc .m-new { position: absolute; right: 16px; top: 16px; font-size: 16px; font-weight: 700; letter-spacing: .5px; color: #fff; padding: 6px 14px; border-radius: 99px; background: linear-gradient(120deg, #059669, #0284C7); }
+html.sang .mc.moi { border-color: rgba(5, 150, 105, .45); background: linear-gradient(140deg, #ECFDF5, #E0F2FE); }
+html.sang .mc.moi:hover, html.sang .mc.moi.sel { border-color: #059669; box-shadow: 0 0 0 1px rgba(5, 150, 105, .35), 0 22px 50px rgba(5, 150, 105, .18); }
