@@ -146,6 +146,10 @@
     const el = document.createElement('div');
     el.className = 'slide ' + (d.loai === 'bia' ? 'cover' : d.loai === 'ket' ? 'cta' : d.loai) + (d.sub ? '' : ' nosub');
     el.innerHTML = (R[d.loai] || (() => ''))(d);
+    if (BAI.hienHet) { // vào slide là hiện hết: bỏ bước bấm, giữ thứ tự hiện so le
+      $$('[data-s]', el).forEach(x => { x.style.setProperty('--i', +x.dataset.s + 1); x.removeAttribute('data-s'); });
+      step = 0;
+    }
     el.dataset.steps = step;
     el.dataset.tip = d.tip || d.eyebrow || '';
     deck.appendChild(el);

@@ -14,6 +14,7 @@
 
   window.BAI = {
     ten: 'Thời trang',
+    hienHet: true, // vào slide là hiện hết, bấm 1 lần sang slide kế (người dùng yêu cầu 08/12/2026)
     slides: [
       { loai: 'bia', eyebrow: 'Giải pháp cho ngành thời trang', ebIcon: 'spark',
         title: 'AI agent tự động <em>hoàn toàn</em> bán hàng và chăm sóc khách hàng',
@@ -25,7 +26,7 @@
 
       { loai: 'quyTrinh', eyebrow: 'Quy trình bán hàng tự động', ebIcon: 'bot',
         title: 'Một đơn hàng chạy <em>từ đầu đến cuối</em> không cần nhân viên',
-        sub: 'Mỗi bước AI tự làm, anh chị bấm để xem lần lượt.',
+        sub: 'Từ tin nhắn đầu tiên đến khi báo về Facebook, mỗi bước AI tự làm.',
         nodes: [
           { i: 'msg', t: 'Khách nhắn tin', d: 'Từ quảng cáo, fanpage, bình luận', ex: '“Áo polo đen còn size L không shop?”' },
           { i: 'box', t: 'AI kiểm tra tồn kho', d: 'Đúng mẫu, màu, size', ex: 'Polo đen · L: **còn 4 áo**' },
@@ -36,23 +37,6 @@
         ],
         note: 'Quảng cáo càng chạy càng **tìm đúng người mua**, chi phí mỗi đơn giảm dần',
         tip: 'Quy trình bán hàng' },
-
-      { loai: 'chat', eyebrow: 'Ví dụ thực tế', ebIcon: 'msg',
-        title: 'Khách hỏi áo lúc 23h, <em>sáng ra đã có đơn</em>',
-        shop: { ten: 'Thời Trang Smart', vt: 'TS' },
-        buoc: [
-          { i: 'msg', t: 'Khách nhắn tin', d: 'Gửi ảnh mẫu từ quảng cáo', tin: [
-            { sep: '23:14 · Khách nhắn từ quảng cáo Facebook' }, { anh: A.poloDen, cap: 'Áo Polo Cotton Classic' }, { kh: 'Áo này còn size L không shop?' }] },
-          { i: 'box', t: 'AI kiểm tra tồn kho', d: 'Trả lời đúng mẫu, đúng size còn hàng', tin: [
-            { ai: 'Dạ **size L màu đen còn 4 áo** ạ 🥰 Áo **Polo Cotton Classic** giá **279.000đ**, freeship. Anh cao, nặng bao nhiêu để em chọn size chuẩn nha?', meta: '⚡ Trả lời sau 2 giây · đã kiểm tra kho' }] },
-          { i: 'bot', t: 'AI tư vấn', d: 'Size, chất liệu, chính sách đổi', tin: [
-            { kh: '1m72, 68kg. Vải có nóng không em?' },
-            { ai: 'Anh mặc **size L** vừa đẹp ạ. Áo **cotton cá sấu 100%**, thấm hút tốt, shop **đổi size miễn phí 7 ngày**. Anh cho em xin **tên, SĐT, địa chỉ** để lên đơn nha.' }] },
-          { i: 'cart', t: 'Chốt đơn, gửi vận chuyển', d: 'Tạo đơn, tạo vận đơn, báo Facebook', tin: [
-            { kh: 'Trần Minh, 0901 234 567, 456 Cao Thắng, Q.3, TP.HCM' },
-            { the: { tag: '✓ PRENY AI ĐÃ XỬ LÝ', dong: ['Tạo đơn **#SM24118** · 279.000đ', 'Gửi đơn vị vận chuyển · **VD58210473**', 'Gửi sự kiện **Purchase** lên Facebook'] } }] },
-        ],
-        tip: 'Ví dụ chat' },
 
       { loai: 'quyTrinh', eyebrow: 'Chăm sóc khách hàng tự động', ebIcon: 'heart',
         title: 'Khách cần hỗ trợ, <em>AI lo trọn vòng</em>',
