@@ -1,157 +1,119 @@
-/* Mẫu thuyết trình mới (thử nghiệm 08/12/2026). Nội dung từng ngành: moi/nganh/<kb>.js đặt window.BAI = { ten, slides: [...] }.
-   Mỗi slide có "loai": bia · quyTrinh · chat · luoi · bamDuoi · yDinh · haiCot · video · lienKet · khachHang · giaiThuong · ket.
-   Phần tử có data-s="n" hiện ở lần bấm thứ n; không có data-s thì hiện ngay khi vào slide.
+/* Mẫu thuyết trình mới. Bản 09/12/2026: dựng theo 2 file PDF người dùng gửi (Drive "Bài thuyết trình 1 - TMĐT",
+   "Bài thuyết trình 2 - AI Agent giúp tăng tỉ lệ chốt đơn và doanh số"), tông tím Preny.
+   Nội dung từng ngành: moi/nganh/<kb>.js đặt window.BAI = { ten, slides: [...] }.
+   Mỗi slide có "loai": bia · khachHang · haiLuong · video · phieu · vongLap · giaiPhap · demo.
+   Vào slide là hiện hết, bấm 1 lần sang slide kế.
    Phím: → / Space / bấm chuột = tiếp · ← lùi · F toàn màn hình · M / Esc về menu ngành. */
 (function () {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const BAI = window.BAI || { ten: '', slides: [] };
+  const IMG = '../assets/img/moi/';
 
+  /* Biểu tượng nét mảnh (viewBox 24) */
   const ICON = {
     msg: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/>',
-    box: '<path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/>',
-    bot: '<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16.5h6"/>',
-    cart: '<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.4 11.5h11l2-8H6.6"/>',
+    boxSearch: '<path d="M20.5 10V7.5L12 3 3.5 7.5v9L12 21l2-1"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/><circle cx="18" cy="17" r="2.6"/><path d="M20 19l1.8 1.8"/>',
+    bot: '<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16.5h6M2 12.5v3M22 12.5v3"/>',
+    badge: '<path d="M12 2.8l2.4 1.7 2.9-.1.9 2.8 2.3 1.8-.9 2.8.9 2.8-2.3 1.8-.9 2.8-2.9-.1L12 21.2l-2.4-1.7-2.9.1-.9-2.8-2.3-1.8.9-2.8-.9-2.8 2.3-1.8.9-2.8 2.9.1z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/>',
     truck: '<path d="M2.5 6h11v10h-11zM13.5 9.5h4.5l3.5 3.5V16h-8"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
     fb: '<path d="M14 21v-7.5h2.6l.4-3H14V8.7c0-.9.3-1.5 1.6-1.5H17V4.5a20 20 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.2H8.3v3H11V21"/>',
-    phone: '<path d="M6.6 3.5h2.6l1.6 4.4-2.1 1.4a11.5 11.5 0 0 0 5.9 5.9l1.4-2.1 4.4 1.6v2.6a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1z"/>',
+    phone: '<path d="M6.6 3.5h2.6l1.6 4.4-2.1 1.4a11.5 11.5 0 0 0 5.9 5.9l1.4-2.1 4.4 1.6v2.6a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1z"/><path d="M14.5 3.5a6 6 0 0 1 6 6M14.5 7a2.5 2.5 0 0 1 2.5 2.5"/>',
     tag: '<path d="M3 12V4h8l9.5 9.5-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
-    star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
-    bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
-    cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    clip: '<rect x="5" y="4.5" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 13l2.2 2.2L15.5 11"/>',
+    cart: '<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.4 11.5h11l2-8H6.6"/>',
+    chats: '<path d="M14 9.5V5a1.5 1.5 0 0 0-1.5-1.5h-9A1.5 1.5 0 0 0 2 5v9l3-3h1.5"/><path d="M8.5 11.5A1.5 1.5 0 0 1 10 10h10a1.5 1.5 0 0 1 1.5 1.5V21l-3-3H10a1.5 1.5 0 0 1-1.5-1.5z"/>',
+    mega: '<path d="M3 10v4h3l7 4.5v-13L6 10z"/><path d="M16.5 9a4 4 0 0 1 0 6M6 14l1.5 5h2.5l-1-4.5"/>',
+    heartHand: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/><path d="M8.5 11.5l2.2 2.2 4.8-4.4"/>',
+    hands: '<path d="M2.5 11l4-4 3 1.5L12 7l2.5 1.5L17.5 7l4 4-5.5 6-2-1.5-2 1.5-2-1.5-2 1.5z"/><path d="M9.5 8.5L7 11.5M14.5 8.5L12 12l3 3"/>',
     refresh: '<path d="M20 12a8 8 0 0 1-14.5 4.6M4 12A8 8 0 0 1 18.5 7.4"/><path d="M19 3v4.5h-4.5M5 21v-4.5h4.5"/>',
-    doc: '<path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
-    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/>',
-    spark: '<path d="M12 2.5l2.2 7.3 7.3 2.2-7.3 2.2L12 21.5l-2.2-7.3L2.5 12l7.3-2.2z"/>',
-    bolt: '<path d="M13 2.5L4.5 13.5H12L11 21.5l8.5-11H12z"/>',
-    card: '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/>',
-    gift: '<rect x="3.5" y="8" width="17" height="5" rx="1"/><path d="M5 13v7.5h14V13M12 8v12.5M12 8C10 4 6.5 4.5 7.5 7S12 8 12 8zM12 8c2-4 5.5-3.5 4.5-1S12 8 12 8z"/>',
-    percent: '<path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
-    layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    meta: '<path d="M2.5 14.5c0-4 2-8 4.8-8 2.3 0 3.6 2.4 4.7 4.4 1.3 2.4 2.6 5.6 4.9 5.6 1.6 0 2.6-1.3 2.6-3.5 0-3.6-1.8-6.5-4.3-6.5-1.6 0-2.8 1.3-3.8 3"/><path d="M12 10.9c-1.3 2.3-2.6 5.6-4.9 5.6-2.4 0-4.6-1.2-4.6-2"/>',
+    send: '<path d="M21 3L10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/>',
+    target: '<circle cx="12" cy="12" r="8.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
-    check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
-    trophy: '<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H3.5v1.5A3.5 3.5 0 0 0 7 11M17 6h3.5v1.5A3.5 3.5 0 0 1 17 11M12 14v4M8 21h8M9.5 18h5"/>',
-    heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
-    search: '<circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.6-4.6"/>',
-    shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
-    chart: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
+    listCheck: '<path d="M4 7l1.5 1.5L8.5 5.5M4 14l1.5 1.5 3-3M11.5 7.5h8.5M11.5 14h8.5M11.5 19.5h8.5"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/>',
+    cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/>',
+    arrowR: '<path d="M4 12h16M14 6l6 6-6 6"/>',
   };
-  const ic = n => `<svg class="i" viewBox="0 0 24 24">${ICON[n] || ICON.spark}</svg>`;
+  const ic = n => `<svg class="i${n === 'fb' ? ' solid' : ''}" viewBox="0 0 24 24">${ICON[n] || ICON.bot}</svg>`;
   const md = s => String(s == null ? '' : s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
-  const eb = d => `<div class="eb">${ic(d.ebIcon || 'spark')}${d.eyebrow || ''}</div>`;
-  const hd = (d, c) => `<div class="hd${c ? ' c' : ''}">${eb(d)}<h2>${d.title || ''}</h2>${d.sub ? `<p class="sub">${md(d.sub)}</p>` : ''}</div>`;
+  const hd = d => `<div class="hd"><h2>${d.title || ''}</h2>${d.sub ? `<p class="sub">${md(d.sub)}</p>` : ''}</div>`;
+  const ext = (href, html, cls) => `<a class="${cls || ''}" href="${href}" target="_blank" rel="noopener">${html}</a>`;
 
-  /* Phần dùng chung cho mọi ngành: số liệu, logo khách hàng, giải thưởng (lấy từ preny.ai, 08/12/2026) */
-  const LOGOS = ['dien_linh', 'toshiko', 'aeg_auto', 'benh_vien_gia_dinh', 'nakawa', 'tan_dai_duong_education', 'winpi_baby', 'benh_vien_hung_viet', 'tavigo',
-    'balava', 'nguoi_giu_rung', 'sr_school', 'king_wrap', 'colum_asia', 'envy_group', 'lufaco_international_trading', 'white_palace'];
+  /* Phần dùng chung: logo khách hàng (thứ tự như PDF), giải thưởng kèm bài báo (link lấy từ PDF) */
+  const LOGOS = ['nakawa', 'aeg_auto', 'benh_vien_gia_dinh', 'colum_asia', 'balava', 'tan_dai_duong_education',
+    'lufaco_international_trading', 'king_wrap', 'white_palace', 'sr_school', 'nguoi_giu_rung', 'toshiko',
+    'dien_linh', 'envy_group', 'benh_vien_hung_viet', 'winpi_baby', 'tavigo'];
   const GIAI = [
-    { nam: '2026', ten: 'Thương hiệu xuất sắc châu Á – Thái Bình Dương', mo: 'Hạng mục: Giải pháp ứng dụng AI bán hàng hiệu quả cho doanh nghiệp' },
-    { nam: '2025', ten: 'Top 10 Thương hiệu hàng đầu Việt Nam', mo: 'Do Tạp chí Sở hữu trí tuệ và Sáng tạo cùng Liên hiệp Khoa học và Doanh nhân Việt Nam công bố' },
+    { anh: IMG + 'giai-apac.webp', t: 'Thương hiệu xuất sắc châu Á – Thái Bình Dương 2026', nut: 'Đọc bài VnExpress',
+      link: 'https://vnexpress.net/giai-phap-ban-hang-tich-hop-ai-agent-cua-preny-duoc-vinh-danh-5143919.html' },
+    { anh: IMG + 'giai-top10.webp', t: 'Top 10 Thương hiệu hàng đầu Việt Nam 2025', nut: 'Đọc bài báo',
+      link: 'https://thuonghieutindung.vn/preny-giai-phap-ai-chatbot-hang-dau-cho-doanh-nghiep-vinh-danh-top-10-thuong-hieu-hang-dau-viet-nam' },
   ];
-  const BAO = ['VnExpress', 'Thanh Niên', 'CafeF', '24h', 'Soha'];
 
-  /* ---------- Vẽ từng loại slide. s() = số bước bấm kế tiếp của slide đang vẽ ---------- */
-  let step = 0; const s = () => ++step;
   const R = {
+    /* Bìa nền tím đậm: robot bên phải, 2 thẻ giải thưởng có link bài báo, (tuỳ chọn) ô lĩnh vực */
     bia(d) {
-      const im = d.anh || [];
-      return `<div class="cv-l">${eb(d)}<h1>${d.title}</h1><p class="lead">${md(d.sub)}</p>
-        <div class="cv-chips">${(d.chips || []).map((c, i) => `<span class="rv" style="--i:${i + 3}">${ic(c.i)}${c.t}</span>`).join('')}</div></div>
-        <div class="cv-r">${im.map((a, i) => `<div class="ph p${i} rv" style="--i:${i + 1}"><img src="${a}" alt=""></div>`).join('')}
-        ${d.badge ? `<div class="badge rv" style="--i:5"><i>${ic(d.badge.i)}</i><div>${d.badge.t}<small>${d.badge.d}</small></div></div>` : ''}</div>`;
-    },
-    quyTrinh(d) {
-      const n = d.nodes.length;
-      const nodes = d.nodes.map((x, i) => {
-        const k = d.hienHet ? null : s();
-        const at = k ? ` data-s="${k}"` : ` style="--i:${i + 2}"`;
-        return (i ? `<span class="fa rv"${at}>›</span>` : '')
-          + `<div class="fn cardx rv${x.hl ? ' hl' : ''}"${at}><div class="fn-top"><span class="fn-i">${ic(x.i)}</span><span class="fn-n">${String(i + 1).padStart(2, '0')}</span></div>
-            <b>${x.t}</b>${x.d ? `<small>${md(x.d)}</small>` : ''}${x.ex ? `<div class="fn-ex">${md(x.ex)}</div>` : ''}</div>`;
-      }).join('');
-      return hd(d) + `<div class="flow n${n}">${nodes}</div>` + (d.note ? `<div class="note rv" data-s="${s()}">${ic('check')}<span>${md(d.note)}</span></div>` : '');
-    },
-    chat(d) {
-      let msgs = '', side = '';
-      d.buoc.forEach((b, bi) => {
-        const k = s();
-        side += `<div class="si cardx" data-k="${k}"><span class="si-i">${ic(b.i)}</span><div><b>${b.t}</b>${b.d ? `<small>${md(b.d)}</small>` : ''}</div></div>`;
-        b.tin.forEach(m => {
-          if (m.kh) msgs += `<div class="cm kh" data-s="${k}">${md(m.kh)}</div>`;
-          else if (m.ai) msgs += `<div class="cm ai" data-s="${k}">${md(m.ai)}${m.meta ? `<span class="meta">${m.meta}</span>` : ''}</div>`;
-          else if (m.anh) msgs += `<div class="cm img" data-s="${k}"><img src="${m.anh}" alt="">${m.cap ? `<span>${m.cap}</span>` : ''}</div>`;
-          else if (m.sep) msgs += `<div class="cm sep" data-s="${k}">${m.sep}</div>`;
-          else if (m.the) msgs += `<div class="cm card" data-s="${k}"><span class="tg">${m.the.tag}</span>${m.the.dong.map(x => `<div>${md(x)}</div>`).join('')}</div>`;
-        });
-      });
-      return hd(d) + `<div class="chatw cardx rv"><div class="ch-h"><span class="ch-av">${d.shop.vt}</span><div><b>${d.shop.ten}</b><small>● Preny AI đang trực 24/7</small></div></div>
-        <div class="ch-b">${msgs}</div></div><div class="side">${side}</div>`;
-    },
-    luoi(d) {
-      return hd(d) + `<div class="grid">${d.items.map((x, i) => `<div class="gi cardx rv${x.big ? ' big' : ''}" style="--i:${i + 2}"><span class="g-i">${ic(x.i)}</span><b>${x.t}</b><small>${md(x.d)}</small></div>`).join('')}</div>`;
-    },
-    bamDuoi(d) {
-      const pts = d.y.map((x, i) => `<div class="pt cardx rv${x.hl ? ' hl' : ''}" style="--i:${i + 2}"><span class="p-i">${ic(x.i)}</span><div><b>${x.t}</b><small>${md(x.d)}</small>${x.free ? `<span class="free">${x.free}</span>` : ''}</div></div>`).join('');
-      const tl = d.tin.map(x => `<div class="tm rv${x.win ? ' win' : ''}" data-s="${s()}"><span class="when">${x.luc}</span><div class="msg cardx">${x.nhan ? `<small>${x.nhan}</small>` : ''}${md(x.m)}</div></div>`).join('');
-      return hd(d) + `<div class="pts">${pts}</div><div class="tl">${tl}</div>`;
-    },
-    yDinh(d) {
-      const top = `<div class="in-top rv" style="--i:2"><span class="bub">${md(d.khach)}</span><span class="arr">→</span><span class="tag">AI gắn thẻ ${d.the}</span>
-        ${d.khac ? `<span class="oth">Ý định khác: ${d.khac.map(x => `<span>${x}</span>`).join('')}</span>` : ''}</div>`;
-      const days = d.ngay.map(x => `<div class="day cardx rv" data-s="${s()}"><div class="d-h"><span class="d-n">${x.n}</span><span class="d-i">${ic(x.i)}</span></div><b>${x.t}</b><div class="d-m">${md(x.m)}</div></div>`).join('');
-      return hd(d) + `<div class="intent">${top}<div class="days">${days}</div></div>` + (d.note ? `<div class="note rv" data-s="${s()}">${ic('check')}<span>${md(d.note)}</span></div>` : '');
-    },
-    haiCot(d) {
-      const col = x => {
-        let body = '';
-        (x.tin || []).forEach(t => { body += `<div class="bb">${t.luc ? `<span class="when">${t.luc}</span>` : ''}<div class="m">${md(t.m)}</div></div>`; });
-        if (x.tep) body += `<div class="doc"><i>PDF</i>${x.tep}</div>`;
-        if (x.sao) body += `<div class="stars">★★★★★</div>`;
-        return `<div class="dc cardx rv" data-s="${s()}"><div class="dc-h"><span class="dc-i">${ic(x.i)}</span><b class="t">${x.t}</b></div><small>${md(x.d)}</small>${body}</div>`;
-      };
-      return hd(d) + `<div class="duo">${d.cot.map(col).join('')}</div>` + (d.note ? `<div class="note rv" data-s="${s()}">${ic('check')}<span>${md(d.note)}</span></div>` : '');
-    },
-    video(d) {
-      const st = d.batDau || 0;
-      return hd(d, true) + `<div class="vid rv" data-yt="${d.yt}" data-start="${st}"><img src="https://img.youtube.com/vi/${d.yt}/maxresdefault.jpg" alt=""><span class="play"></span></div>
-        <a class="vlink" href="https://www.youtube.com/watch?v=${d.yt}${st ? '&t=' + st + 's' : ''}" target="_blank" rel="noopener">Mở trên YouTube ↗</a>`;
-    },
-    lienKet(d) {
-      return hd(d, true) + `<div class="lk">${d.the.map((x, i) => `<a class="lc cardx rv" style="--i:${i + 2}" href="${x.link}" target="_blank" rel="noopener">
-        <div class="lc-img">${x.anh ? `<img src="${x.anh}" alt="">` : ''}${x.video ? '<span class="play"></span>' : ''}<span class="kind">${x.loai}</span></div>
-        <div class="lc-t"><b>${x.t}</b><small>${md(x.d)}</small><span>${x.nut || 'Mở'} ↗</span></div></a>`).join('')}</div>`;
+      const chips = (d.chips || []).map((c, i) => (i && d.muiTen ? `<span class="ar">${ic('arrowR')}</span>` : '') + `<span class="chip">${c}</span>`).join('');
+      const giai = GIAI.map(g => `<div class="aw">${ext(g.link, `<img src="${g.anh}" alt="">`, 'aw-img')}<div><b>${g.t}</b>${ext(g.link, g.nut + ' ↗', 'aw-a')}</div></div>`).join('');
+      const nganh = d.linhVuc ? `<div class="lv"><b>${d.linhVuc.t}</b><div>${d.linhVuc.ds.map(x => `<span>${x}</span>`).join('')}</div></div>` : '';
+      return `<img class="dk-logo" src="${IMG}logo-trang.webp" alt="Preny">
+        <div class="cv">${d.eyebrow ? `<div class="eb">${d.eyebrow}</div>` : ''}<h1>${d.title}</h1><div class="chips">${chips}</div><div class="aws">${giai}</div></div>
+        <div class="robo${nganh ? ' sm' : ''}"><img src="${IMG}robot.webp" alt=""></div>${nganh}`;
     },
     khachHang(d) {
-      d = Object.assign({ eyebrow: 'Khách hàng tiêu biểu', ebIcon: 'users', title: 'Doanh nghiệp lớn đang dùng <em>Preny AI</em>' }, d);
-      const nums = [['30.000+', 'khách hàng tin tưởng sử dụng Preny', 'users'], ['Đến 50%', 'tăng hiệu quả chốt đơn với AI bán hàng', 'chart'], ['24/7', 'AI trực tin nhắn, phản hồi trong vài giây', 'bolt']];
-      return hd(d) + `<div class="kh-num">${nums.map((n, i) => `<div class="kn cardx rv" style="--i:${i + 2}"><div><b><em>${n[0]}</em></b><small>${n[1]}</small></div></div>`).join('')}</div>
-        <div class="logos">${LOGOS.map((n, i) => `<div class="lt cardx rv" style="--i:${i + 5}"><img src="../assets/logos/${n}.webp" alt=""></div>`).join('')}
-        <div class="lt cardx more rv" style="--i:${LOGOS.length + 5}"><div><b><em>+</em></b>và nhiều doanh nghiệp khác</div></div></div>`;
+      d = Object.assign({ title: '<em>Hơn 30.000</em> khách hàng tin dùng Preny', sub: 'Khách hàng tiêu biểu đang sử dụng Preny AI' }, d);
+      return hd(d) + `<div class="logos">${LOGOS.map(n => `<div class="lt"><img src="../assets/logos/${n}.webp" alt=""></div>`).join('')}</div>`;
     },
-    giaiThuong(d) {
-      d = Object.assign({ eyebrow: 'Giải thưởng & báo chí', ebIcon: 'trophy', title: 'Preny được <em>ghi nhận</em>' }, d);
-      return hd(d) + `<div class="aw">${GIAI.map((g, i) => `<div class="awc cardx rv" style="--i:${i + 2}"><span class="medal">${ic('trophy')}</span><div><span class="yr">GIẢI THƯỞNG ${g.nam}</span><b>${g.ten}</b><small>${g.mo}</small></div></div>`).join('')}</div>
-        <div class="press rv" style="--i:5"><small>Báo chí nói về Preny</small><div class="pr">${BAO.map(b => `<span>${b}</span>`).join('')}</div></div>`;
+    /* Hai dải quy trình (bán hàng + CSKH), mỗi bước là vòng tròn có mũi tên nối */
+    haiLuong(d) {
+      const row = (r, k) => `<div class="lane l${k}"><div class="ln-h">${ic(r.i)}<b>${r.t}</b></div>
+        <div class="ln-f">${r.buoc.map((b, i) => (i ? '<span class="ln-a"></span>' : '') + `<div class="st"><span class="dot">${ic(b.i)}</span><b>${b.t}</b></div>`).join('')}</div></div>`;
+      return hd(d) + `<div class="lanes">${d.luong.map(row).join('')}</div>`;
     },
-    ket(d) {
-      return `<div class="box">${eb(Object.assign({ eyebrow: 'Bắt đầu ngay', ebIcon: 'spark' }, d))}<h2>${d.title || 'Để <em>Preny AI</em> bán hàng cùng anh chị'}</h2>
-        <p>${md(d.sub || 'Dùng thử miễn phí, đội ngũ Preny cài đặt kịch bản theo đúng ngành của anh chị.')}</p>
-        <div class="row"><div class="cardx rv" style="--i:2"><small>Dùng thử miễn phí</small><b><em>preny.ai</em></b></div><div class="cardx rv" style="--i:3"><small>Hotline</small><b><em>0389 647 778</em></b></div></div></div>`;
+    /* Video: ảnh bìa như PDF, bấm vào thì phát YouTube ngay trong slide */
+    video(d) {
+      const st = d.batDau || 0, url = `https://www.youtube.com/watch?v=${d.yt}${st ? '&t=' + st + 's' : ''}`;
+      return hd(d) + `<div class="vid" data-yt="${d.yt}" data-start="${st}"><img src="${IMG}video-poster.webp" alt=""></div>
+        <div class="vlink">${ext(url, '▶ Xem video trên YouTube', 'u')}<span>·</span><span>youtube.com/watch?v=${d.yt}</span></div>`;
+    },
+    /* 4 giai đoạn phễu */
+    phieu(d) {
+      const n = d.giaiDoan.length;
+      const cards = d.giaiDoan.map((g, i) => `<div class="ph${i === n - 1 ? ' last' : ''}">${i ? `<span class="ph-a">${ic('arrowR')}</span>` : ''}
+        <div class="ph-top"><span class="dot">${ic(g.i)}</span><span class="ph-n">${String(i + 1).padStart(2, '0')}</span></div>
+        <h3>${g.t}</h3><i>${g.en}</i><span class="pill">${g.muc}</span>
+        <ul>${g.y.map(x => `<li>${md(x)}</li>`).join('')}</ul><small>${g.chan}</small></div>`).join('');
+      return hd(d) + `<div class="phs">${cards}</div>${d.thanh ? `<div class="bar">${ic('fb')}<b>${d.thanh}</b></div>` : ''}`;
+    },
+    /* Vòng lặp gửi sự kiện mua hàng lên Facebook */
+    vongLap(d) {
+      const pos = ['c1', 'c2', 'c3', 'c4']; // trái trên, phải trên, phải dưới, trái dưới
+      const cards = d.buoc.map((b, i) => `<div class="vl-c ${pos[i]}"><span class="dot">${ic(b.i)}</span><span class="vl-n">${i + 1}</span><b>${b.t}</b></div>`).join('');
+      return hd(d) + `<div class="vl-l"><span class="vl-ic">${ic('meta')}</span><h3>${d.trai.t}</h3><p>${d.trai.d}</p><span class="pill">${d.trai.pill}</span></div>
+        <div class="vl">${cards}<span class="va a1"></span><span class="va a2"></span><span class="va a3"></span><span class="va a4"></span><i>${d.giua || ''}</i></div>`;
+    },
+    /* Lưới 3×3 giải pháp */
+    giaiPhap(d) {
+      return hd(d) + `<div class="gp">${d.items.map((x, i) => `<div class="gc"><span class="gn">${i + 1}</span><span class="dot">${ic(x.i)}</span><div><b>${x.t}</b><small>${md(x.d)}</small></div></div>`).join('')}</div>`;
+    },
+    /* Kết: bước tiếp theo, 3 bước + nút mũi tên mở trang demo */
+    demo(d) {
+      return `<div class="robo l"><img src="${IMG}robot.webp" alt=""></div>
+        <div class="dm"><div class="eb">${d.eyebrow || 'BƯỚC TIẾP THEO'}</div><h1>${d.title}</h1><p>${md(d.sub)}</p>
+        <div class="dm-s">${d.buoc.map((b, i) => `<div><span>${i + 1}</span><b>${b}</b></div>`).join('')}</div></div>
+        ${ext(d.link, `<span>${d.nut || 'Vào demo thực tế'}</span>`, 'go')}`;
     },
   };
 
   /* ---------- Dựng slide ---------- */
   const deck = $('#deck');
+  const DARK = { bia: 1, demo: 1 };
   const SL = BAI.slides.map((d, i) => {
-    step = 0;
     const el = document.createElement('div');
-    el.className = 'slide ' + (d.loai === 'bia' ? 'cover' : d.loai === 'ket' ? 'cta' : d.loai) + (d.sub ? '' : ' nosub');
-    el.innerHTML = (R[d.loai] || (() => ''))(d);
-    if (BAI.hienHet) { // vào slide là hiện hết: bỏ bước bấm, giữ thứ tự hiện so le
-      $$('[data-s]', el).forEach(x => { x.style.setProperty('--i', +x.dataset.s + 1); x.removeAttribute('data-s'); });
-      step = 0;
-    }
-    el.dataset.steps = step;
-    el.dataset.tip = d.tip || d.eyebrow || '';
+    el.className = 'slide s-' + d.loai + (DARK[d.loai] ? ' dark' : '');
+    el.innerHTML = (R[d.loai] || (() => ''))(d) + (DARK[d.loai] ? '' : `<img class="lg-c" src="../assets/img/logo-preny.svg" alt="Preny"><span class="pg">${i + 1}</span>`);
+    el.dataset.tip = d.tip || '';
     deck.appendChild(el);
     return el;
   });
@@ -160,28 +122,20 @@
 
   const prog = $('#prog');
   prog.innerHTML = SL.map((el, i) => `<span data-i="${i}" title="${el.dataset.tip}"></span>`).join('');
-  prog.addEventListener('click', e => { const sp = e.target.closest('span'); if (sp) { e.stopPropagation(); go(+sp.dataset.i, 0); } });
+  prog.addEventListener('click', e => { const sp = e.target.closest('span'); if (sp) { e.stopPropagation(); go(+sp.dataset.i); } });
 
-  let si = 0, fi = 0;
-  function paint() {
-    SL.forEach((el, i) => el.classList.toggle('on', i === si));
-    const el = SL[si];
-    $$('[data-s]', el).forEach(x => x.classList.toggle('show', +x.dataset.s <= fi));
-    $$('.si', el).forEach(x => { const k = +x.dataset.k; x.classList.toggle('cur', k === fi); x.classList.toggle('done', k < fi); });
-    $$('span', prog).forEach((x, i) => { x.classList.toggle('on', i === si); x.classList.toggle('done', i < si); });
-    $('#cnt').textContent = `${si + 1} / ${SL.length}`;
-    if (location.hash.indexOf('s=') < 0 || +new URLSearchParams(location.hash.slice(1)).get('s') !== si + 1) {
-      const h = new URLSearchParams(location.hash.slice(1)); h.set('s', si + 1); history.replaceState(null, '', '#' + h.toString());
-    }
-  }
-  function stopVideo(el) { $$('.vid', el).forEach(v => { if (v.querySelector('iframe')) v.innerHTML = `<img src="https://img.youtube.com/vi/${v.dataset.yt}/maxresdefault.jpg" alt=""><span class="play"></span>`; }); }
-  function go(i, f) {
+  let si = -1;
+  function stopVideo(el) { $$('.vid', el).forEach(v => { if (v.querySelector('iframe')) v.innerHTML = `<img src="${IMG}video-poster.webp" alt="">`; }); }
+  function go(i) {
     i = Math.max(0, Math.min(SL.length - 1, i));
-    if (i !== si) stopVideo(SL[si]);
-    si = i; fi = f === 'end' ? +SL[i].dataset.steps : f; paint();
+    if (si >= 0 && i !== si) stopVideo(SL[si]);
+    si = i;
+    SL.forEach((el, k) => el.classList.toggle('on', k === si));
+    $('#stage').classList.toggle('on-dark', SL[si].classList.contains('dark'));
+    $$('span', prog).forEach((x, k) => { x.classList.toggle('on', k === si); x.classList.toggle('done', k < si); });
+    const h = new URLSearchParams(location.hash.slice(1)); h.set('s', si + 1); history.replaceState(null, '', '#' + h.toString());
   }
-  const next = () => { if (fi < +SL[si].dataset.steps) { fi++; paint(); } else if (si < SL.length - 1) go(si + 1, 0); };
-  const prev = () => { if (fi > 0) { fi--; paint(); } else if (si > 0) go(si - 1, 'end'); };
+  const next = () => go(si + 1), prev = () => go(si - 1);
   const menu = () => { location.href = '../trinh-chieu.html'; };
   const full = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); };
 
@@ -189,8 +143,8 @@
     const k = e.key;
     if (k === 'ArrowRight' || k === ' ' || k === 'PageDown' || k === 'Enter') { e.preventDefault(); next(); }
     else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); prev(); }
-    else if (k === 'Home') go(0, 0);
-    else if (k === 'End') go(SL.length - 1, 'end');
+    else if (k === 'Home') go(0);
+    else if (k === 'End') go(SL.length - 1);
     else if (k === 'f' || k === 'F') full();
     else if (k === 'm' || k === 'M' || (k === 'Escape' && !document.fullscreenElement)) menu();
   });
@@ -208,6 +162,5 @@
   function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(-50%, -50%) scale(${k})`; }
   addEventListener('resize', fit); fit();
 
-  const s0 = +new URLSearchParams(location.hash.slice(1)).get('s') || 1;
-  go(s0 - 1, 0); paint();
+  go((+new URLSearchParams(location.hash.slice(1)).get('s') || 1) - 1);
 })();

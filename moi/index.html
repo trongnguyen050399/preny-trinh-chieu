@@ -6,27 +6,24 @@
 <title>Preny AI · Bài thuyết trình mới (thử nghiệm)</title>
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="moi.css?v=202612081618">
+<link rel="stylesheet" href="moi.css?v=202612090925">
 </head>
 <body>
-<!-- Mẫu thuyết trình mới (thử nghiệm 08/12/2026): kết cấu theo nhóm ngành, tông xanh ngọc sáng.
+<!-- Mẫu thuyết trình mới (thử nghiệm 08/12/2026, dựng lại 09/12/2026 theo 2 file PDF người dùng gửi, tông tím Preny).
      Mở: moi/#kb=thoi-trang hoặc moi/#kb=tham-my-vien (nội dung ở moi/nganh/<kb>.js).
      Phím: → / Space / bấm chuột = tiếp · ← lùi · F toàn màn hình · M / Esc về menu ngành. -->
 <div id="stage">
-  <div class="bg"><span class="blob b1"></span><span class="blob b2"></span></div>
-  <img class="logo" src="../assets/img/logo-preny.svg" alt="Preny">
-  <div class="tr"><span id="kbName"></span><button id="btnMenu" title="Về menu ngành (phím M)">Menu</button><button id="btnFull" title="Toàn màn hình (phím F)">⛶</button></div>
+  <div class="tr"><button id="btnMenu" title="Về menu ngành (phím M)">Menu</button><button id="btnFull" title="Toàn màn hình (phím F)">⛶</button><span id="kbName"></span></div>
   <div id="deck"></div>
   <div class="prog" id="prog"></div>
-  <div class="cnt" id="cnt"></div>
 </div>
 <script>
   (function () {
     var kb = (new URLSearchParams(location.hash.slice(1)).get('kb') || 'thoi-trang').replace(/[^a-z0-9-]/gi, '');
-    var PRENY_V = '202612081618';
+    var PRENY_V = '202612090925';
     document.write('<script src="nganh/' + kb + '.js?v=' + PRENY_V + '"><\/script>');
   })();
 </script>
-<script src="moi.js?v=202612081618"></script>
+<script src="moi.js?v=202612090925"></script>
 </body>
 </html>
