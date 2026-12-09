@@ -44,6 +44,7 @@ window.DANH_SACH = [
   { kb: 'thuc-pham-si-tc', ten: 'Thực phẩm bán sỉ (giò chả, pate)', loai: 'tmdt', icon: '🥖', bai2: 'thuc-pham-si-tc' },
   { kb: 'tram-huong-tc', ten: 'Trầm hương (nhang, nụ trầm, vòng tay)', loai: 'tmdt', icon: '🪔', bai2: 'tram-huong-tc' },
   { kb: 'mat-ong-tc', ten: 'Mật ong (1 mã sản phẩm)', loai: 'tmdt', icon: '🍯', bai2: 'mat-ong-tc' },
+  { kb: 'do-cau-ca-tc', ten: 'Đồ câu cá (8 fanpage chạy quảng cáo)', loai: 'tmdt', icon: '🎣', bai2: 'do-cau-ca-tc' },
   { kb: 'nem-tc', ten: 'Nệm', loai: 'tmdt', icon: '🛏️', bai2: 'nem-tc' },
   { kb: 'su-kien-gia-re-tc', ten: 'Dịch vụ sự kiện giá rẻ (sinh nhật)', loai: 'tmdt', icon: '🎈', bai2: 'su-kien-gia-re-tc' },
   { kb: 'camera-tc', ten: 'Camera an ninh (camera wifi)', loai: 'tmdt', icon: '📷', bai2: 'camera-tc' },
@@ -101,6 +102,7 @@ window.DANH_SACH = [
   { kb: 'gym-tc', ten: 'Phòng gym (tập thử, gia hạn thẻ hội viên)', loai: 'cnn', icon: '🏋️', bai2: 'gym-tc' },
   { kb: 'cho-vay-tc', ten: 'Tư vấn vay vốn (tín chấp, thế chấp)', loai: 'cnn', icon: '💼', bai2: 'cho-vay-tc' },
   { kb: 'ghe-massage-tc', ten: 'Ghế massage (mời lên showroom ngồi thử)', loai: 'cnn', icon: '💆‍♂️', bai2: 'ghe-massage-tc' },
+  { kb: 'tran-go-tc', ten: 'Thi công trần gỗ (hẹn khảo sát tận nhà)', loai: 'cnn', icon: '🪵', bai2: 'tran-go-tc' },
 
   // Tạm ẩn — đã có video, sẽ làm lại bản trình chiếu từng ngành
   { kb: 'du-lich-luu-tru-tc', ten: 'Du lịch, lưu trú', loai: 'tmdt', icon: '🏝️', bai2: 'du-lich-luu-tru-tc', hien: false },   // 23/11/2026 người dùng bỏ, tách thành tour-du-lich-tc + homestay-tc
