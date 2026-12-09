@@ -1,7 +1,7 @@
 /* Mẫu thuyết trình mới. Bản 09/12/2026: dựng theo 2 file PDF người dùng gửi (Drive "Bài thuyết trình 1 - TMĐT",
    "Bài thuyết trình 2 - AI Agent giúp tăng tỉ lệ chốt đơn và doanh số"), tông tím Preny.
    Nội dung từng ngành: moi/nganh/<kb>.js đặt window.BAI = { ten, slides: [...] }.
-   Mỗi slide có "loai": bia · khachHang · haiLuong · video · phieu · vongLap · giaiPhap · demo.
+   Mỗi slide có "loai": bia · khachHang · haiLuong · video · phieu · vongLap · giaiPhap · tinNhan · demo.
    Vào slide là hiện hết, bấm 1 lần sang slide kế.
    Phím: → / Space / bấm chuột = tiếp · ← lùi · F toàn màn hình · M / Esc về menu ngành. */
 (function () {
@@ -34,6 +34,7 @@
     users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/>',
     cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/>',
     arrowR: '<path d="M4 12h16M14 6l6 6-6 6"/>',
+    gift: '<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8C10.5 4.5 7 4 7 6.2 7 8 12 8 12 8zM12 8c1.5-3.5 5-4 5-1.8C17 8 12 8 12 8z"/>',
   };
   const ic = n => `<svg class="i${n === 'fb' ? ' solid' : ''}" viewBox="0 0 24 24">${ICON[n] || ICON.bot}</svg>`;
   const md = s => String(s == null ? '' : s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
@@ -96,6 +97,17 @@
     /* Lưới 3×3 giải pháp */
     giaiPhap(d) {
       return hd(d) + `<div class="gp">${d.items.map((x, i) => `<div class="gc"><span class="gn">${i + 1}</span><span class="dot">${ic(x.i)}</span><div><b>${x.t}</b><small>${md(x.d)}</small></div></div>`).join('')}</div>`;
+    },
+    /* Tin nhắn bám đuổi: 2 cột mốc thời gian 2 bên, giữa là 2 điện thoại chat (thêm 09/12/2026 theo slide đồng nghiệp gửi).
+       Tin trong máy: { t: 'giờ' } dòng giờ · { u: 'khách' } bong bóng xanh · { a: 'AI' } bong bóng xám có avatar */
+    tinNhan(d) {
+      const cot = (c, k) => `<div class="tn-c ${k}"><span class="dot">${ic(c.i)}</span><h3>${c.t}</h3><p>${c.sub}</p>
+        <ol>${c.tin.map((x, i) => `<li><b>Tin ${i + 1}</b><span>${x}</span></li>`).join('')}</ol></div>`;
+      const may = ds => `<div class="tn-ph"><div class="tn-tb"><b>9:29</b><i></i></div>
+        <div class="tn-hd"><span class="tn-bk">‹</span><span class="av">P</span><div><b>Preny AI</b><small>Business chat</small></div>${ic('phone')}</div>
+        <div class="tn-b">${ds.map(m => m.t ? `<div class="tn-t">${m.t}</div>` : m.u ? `<div class="tn-u">${md(m.u)}</div>`
+          : `<div class="tn-a"><span class="av">P</span><div>${md(m.a)}</div></div>`).join('')}</div></div>`;
+      return hd(d) + cot(d.trai, 'l') + `<div class="tn-m">${may(d.may[0])}${may(d.may[1])}</div>` + cot(d.phai, 'r');
     },
     /* Kết: bước tiếp theo, 3 bước + nút mũi tên mở trang demo */
     demo(d) {

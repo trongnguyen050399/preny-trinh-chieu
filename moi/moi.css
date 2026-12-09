@@ -159,3 +159,34 @@ svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width:
   clip-path: polygon(0 25%, 80% 25%, 80% 0, 100% 50%, 80% 100%, 80% 75%, 0 75%); display: flex; align-items: center; padding-left: 90px;
   font-size: 40px; font-weight: 800; transition: transform .2s; }
 .go:hover { transform: translateX(10px); }
+
+/* ---------- Tin nhắn bám đuổi (tinNhan): 2 cột mốc thời gian + 2 điện thoại chat ---------- */
+.s-tinNhan .hd { right: 300px; }
+.s-tinNhan .hd h2 { font-size: 52px; white-space: nowrap; }
+.tn-c { position: absolute; top: 280px; width: 430px; }
+.tn-c.l { left: 92px; } .tn-c.r { right: 92px; }
+.tn-c .dot { width: 100px; height: 100px; font-size: 46px; }
+.tn-c.r .dot { background: var(--p2); }
+.tn-c h3 { font-size: 46px; font-weight: 800; margin-top: 34px; letter-spacing: -.5px; }
+.tn-c p { font-size: 27px; color: var(--mut); margin-top: 8px; }
+.tn-c ol { list-style: none; margin-top: 44px; position: relative; }
+.tn-c ol::before { content: ''; position: absolute; left: 8px; top: 21px; bottom: 55px; width: 3px; background: #D7C2F7; }
+.tn-c li { position: relative; padding-left: 44px; font-size: 30px; display: flex; gap: 26px; align-items: baseline; height: 76px; }
+.tn-c li::before { content: ''; position: absolute; left: 0; top: 12px; width: 19px; height: 19px; border-radius: 50%; background: var(--p); }
+.tn-c li b { color: var(--p2); font-weight: 800; width: 76px; flex: none; }
+.tn-m { position: absolute; left: 600px; right: 600px; top: 222px; display: flex; justify-content: center; gap: 46px; }
+.tn-ph { width: 334px; height: 740px; border: 11px solid #1B1726; border-radius: 52px; background: #fff; overflow: hidden; position: relative;
+  box-shadow: 0 24px 50px rgba(23, 17, 46, .18); display: flex; flex-direction: column; }
+.tn-tb { height: 44px; flex: none; display: flex; align-items: center; padding: 0 26px; font-size: 15px; position: relative; }
+.tn-tb i { position: absolute; left: 50%; top: 9px; width: 96px; height: 27px; margin-left: -48px; border-radius: 20px; background: #1B1726; }
+.tn-hd { flex: none; display: flex; align-items: center; gap: 8px; padding: 4px 14px 10px; border-bottom: 1px solid #EEEAF4; font-size: 20px; color: #0A84FF; }
+.tn-hd div { flex: 1; line-height: 1.1; color: var(--ink); }
+.tn-hd b { font-size: 15px; display: block; } .tn-hd small { font-size: 11px; color: var(--dim); }
+.tn-bk { font-size: 34px; line-height: .8; margin-top: -4px; }
+.av { width: 28px; height: 28px; border-radius: 50%; background: var(--p); color: #fff; font: 800 14px/28px 'Be Vietnam Pro', sans-serif; text-align: center; flex: none; }
+.tn-b { flex: 1; padding: 10px 12px 14px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; overflow: hidden; }
+.tn-t { text-align: center; font-size: 11px; color: var(--dim); margin: 6px 0 1px; text-transform: uppercase; letter-spacing: .3px; }
+.tn-u { align-self: flex-end; max-width: 82%; background: #0A84FF; color: #fff; border-radius: 17px; padding: 8px 13px; font-size: 14px; }
+.tn-a { display: flex; align-items: flex-end; gap: 7px; }
+.tn-a .av { width: 22px; height: 22px; font-size: 11px; line-height: 22px; }
+.tn-a div { max-width: 236px; background: #EFEDF3; border-radius: 17px; padding: 8px 12px; font-size: 13px; line-height: 1.36; }
