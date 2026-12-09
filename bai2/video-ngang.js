@@ -145,6 +145,8 @@
   function aiInner(b) {
     if (b.card) return `<div class="bb card">${esc(b.card.title)}<small>Giá: ${esc(b.card.gia)}${b.card.cu ? `<s>${esc(b.card.cu)}</s>` : ''}</small></div>`;
     if (b.img) return `<img class="pic" src="${IMG(b.img)}" alt="">`;
+    // video gửi trong chat: { img, dai } (ảnh khung hình + nút phát + thời lượng; 09/12/2026, ngành media)
+    if (b.vid) return `<div class="vd"><img src="${IMG(b.vid.img)}" alt=""><i class="vd-p"></i><span class="vd-t">${esc(b.vid.dai || '0:30')}</span></div>`;
     if (b.imgs) return `<div class="album${b.imgs.length === 2 ? ' two' : ''}">${b.imgs.map(k => `<img src="${IMG(k)}" alt="">`).join('')}</div>`;
     if (b.review) { const r = b.review; return `<div class="rv"><div class="rv-h"><span class="av sm" style="background:${r.mau || '#EC4899'}">${esc(r.av)}</span><div><b>${esc(r.ten)}</b><small>${esc(r.sub)}</small></div></div>
       <div class="rv-s">★★★★★</div><p>${md(r.text)}</p>${r.note ? `<small class="rv-n">${esc(r.note)}</small>` : ''}</div>`; }
@@ -289,7 +291,7 @@
       const ty = b.text ? clamp(650 + len * 4, 800, 1500) : 700;
       at(0, () => aiTyping(true));
       at(ty, () => { aiTyping(false); addRow('ai', aiInner(b)); });
-      const hold = b.text ? clamp(700 + len * 30, 1500, 4600) : b.card ? 1900 : b.imgs ? 2300 : b.review ? 4200 : b.checks ? 3800 : b.menu ? 4200 : b.map ? 3600 : 1500;
+      const hold = b.text ? clamp(700 + len * 30, 1500, 4600) : b.card ? 1900 : b.imgs ? 2300 : b.vid ? 2400 : b.review ? 4200 : b.checks ? 3800 : b.menu ? 4200 : b.map ? 3600 : 1500;
       return ty + (b.d || hold);
     },
     kh: (b, at) => {

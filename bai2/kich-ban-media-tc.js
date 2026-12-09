@@ -4,10 +4,10 @@
    tự nhiên và có tính thuyết phục."
    Mạch cnn (mẫu trần gỗ / rèm cửa): 1 cảnh, KHÔNG có bình luận, 1 dịch vụ (video quảng cáo ngắn trọn gói).
    Mạch: logo → quảng cáo → khách bấm "Gửi tin nhắn", hỏi giá → AI báo giá tham khảo + ảnh quảng cáo → hỏi lần lượt: bán gì, cần mấy video,
-   chạy kênh nào → người mẫu, kịch bản, ngân sách → khách sợ video nhìn rẻ, không ra đơn → AI gửi video dự án mẫu (ảnh khung hình
-   + thẻ "Xem video"), nói đạo diễn lên ý tưởng, KHÔNG chốt giá cuối, KHÔNG cam kết số đơn → xin tên, SĐT → khách im → gắn thẻ + bám đuổi 5 tin
+   chạy kênh nào → người mẫu, kịch bản, ngân sách → khách sợ video nhìn rẻ, không ra đơn → AI gửi video dự án mẫu (catalog ảnh
+   + 1 video), nói đạo diễn lên ý tưởng, KHÔNG chốt giá cuối, KHÔNG cam kết số đơn → xin tên, SĐT → khách im → gắn thẻ + bám đuổi 5 tin
    → khách hẹn tư vấn → xin tên, SĐT → báo đạo diễn gọi ngay → Lead lên Facebook → Zalo 3 tin → tổng kết → logo.
-   Video dự án mẫu hiện bằng ảnh + tin có nút "Xem video" (khung chat chưa có kiểu tin video; không sửa video-ngang.js).
+   Sửa 09/12/2026 theo đồng nghiệp: bỏ tin thẻ "Xem video"; ảnh dự án thành catalog 5 ảnh (imgs), video dự án mẫu gửi bằng kiểu tin vid.
    Nội dung khớp bài 1 (demo/kich-ban/media-tc.js): đơn vị, giá, khách, SĐT, ưu đãi là dữ liệu minh họa. Ảnh: Unsplash. */
 window.VN_KB = {
   ten: 'Dịch vụ media video ngang',
@@ -53,8 +53,8 @@ window.VN_KB = {
     { k: 'kh', text: 'cần cả 2, tầm 30tr. mà c sợ quay xong nhìn rẻ tiền, chạy ko ra đơn' },
     { k: 'cap', e: 'Gửi video dự án mẫu', t: 'Cho khách xem dự án cùng ngành mỹ phẩm', s: 'Thuyết phục bằng sản phẩm thật, không hứa số đơn' },
     { k: 'ai', text: 'Dạ em hiểu ạ. Em gửi chị **dự án mỹ phẩm** bên em vừa làm tháng trước nha:' },
-    { k: 'ai', img: 'chup-sp' },
-    { k: 'ai', text: '▶ **Dự án mẫu · 4 video mỹ phẩm chạy quảng cáo**\nMỗi video 30 giây · quay trong 1 ngày · 2 lần chỉnh sửa', nut: 'Xem video' },
+    { k: 'ai', imgs: ['chup-sp', 'chup-sp-2', 'studio', 'ekip-toi', 'quay-dem'] },
+    { k: 'ai', vid: { img: 'trang-diem', dai: '0:30' } },
     { k: 'ai', text: 'Ngân sách 30 triệu làm đẹp được 4 video ạ. Đạo diễn sẽ cùng chị lên ý tưởng để **3 giây đầu** giữ người xem. Chị cho em xin **tên, SĐT** để đặt lịch **tư vấn 30 phút miễn phí** nha 😊' },
 
     // Khách im → màn hình phụ: gắn thẻ (hashtag quảng cáo + thẻ từ cuộc chat), bám đuổi 5 tin
@@ -67,7 +67,7 @@ window.VN_KB = {
     { k: 'cap', e: 'Bám đuổi 5 tin', t: '5 tin: 15 phút, rồi cách 1 ngày, 1 ngày, 1 ngày, 2 ngày', s: 'Hậu trường, khách đã làm, quy trình, dự án, giữ lịch' },
     { k: 'time', nhan: '15 phút sau', gio: '21:58', ngay: 'T4 09/12/2026', d: 700 },
     { k: 'ai', text: 'Chị Ngọc Anh ơi, em gửi chị **hậu trường buổi quay mỹ phẩm** tuần này, chị xem ánh sáng, bối cảnh thật nha 🎬' },
-    { k: 'ai', imgs: ['studio', 'trang-diem', 'chup-sp-2'] },
+    { k: 'ai', imgs: ['studio-lon', 'may-quay', 'dung-dem'] },
     { k: 'p', a: 'r1', d: 800 },
     { k: 'time', nhan: '1 ngày sau', gio: '21:00', ngay: 'T5 10/12/2026', d: 700 },
     { k: 'ai', text: 'Đây là chia sẻ của một chị chủ shop cũng sợ video nhìn rẻ như chị ạ 💬' },
