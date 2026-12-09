@@ -43,6 +43,7 @@ window.DANH_SACH = [
   { kb: 'tranh-anh-tc', ten: 'Tranh ảnh trang trí', loai: 'tmdt', icon: '🖼️', bai2: 'tranh-anh-tc' },
   { kb: 'thuc-pham-si-tc', ten: 'Thực phẩm bán sỉ (giò chả, pate)', loai: 'tmdt', icon: '🥖', bai2: 'thuc-pham-si-tc' },
   { kb: 'tram-huong-tc', ten: 'Trầm hương (nhang, nụ trầm, vòng tay)', loai: 'tmdt', icon: '🪔', bai2: 'tram-huong-tc' },
+  { kb: 'mat-ong-tc', ten: 'Mật ong (1 mã sản phẩm)', loai: 'tmdt', icon: '🍯', bai2: 'mat-ong-tc' },
   { kb: 'nem-tc', ten: 'Nệm', loai: 'tmdt', icon: '🛏️', bai2: 'nem-tc' },
   { kb: 'su-kien-gia-re-tc', ten: 'Dịch vụ sự kiện giá rẻ (sinh nhật)', loai: 'tmdt', icon: '🎈', bai2: 'su-kien-gia-re-tc' },
   { kb: 'camera-tc', ten: 'Camera an ninh (camera wifi)', loai: 'tmdt', icon: '📷', bai2: 'camera-tc' },
