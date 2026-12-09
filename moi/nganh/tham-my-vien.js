@@ -19,7 +19,7 @@
         giaiDoan: [
           { i: 'mega', t: 'Thu hút', en: 'Lead generation', muc: 'Tăng lead',
             y: ['Tự động tư vấn, xin thông tin', 'Gửi 5 tin nhắn bám đuổi khi khách im lặng'], chan: 'Quảng cáo → Tin nhắn → SĐT' },
-          { i: 'heartHand', t: 'Bám đuổi', en: 'Lead nurture', muc: 'Tăng chốt bán',
+          { i: 'heartHand', t: 'Nuôi dưỡng', en: 'Lead nurture', muc: 'Tăng chốt bán',
             y: ['Tin bám đuổi gửi trên Facebook và Zalo', 'Nhắc lịch sự kiện'], chan: 'Tư vấn · Demo · Bám đuổi' },
           { i: 'hands', t: 'Chốt bán', en: 'Sales', muc: 'Chốt đơn',
             y: ['Sales tư vấn và chốt đơn', 'AI tạo đơn nháp, phân loại khách hàng'], chan: 'Tư vấn → Demo → Chốt đơn' },
