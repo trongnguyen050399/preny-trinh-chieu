@@ -72,8 +72,10 @@
         <div class="ln-f">${r.buoc.map((b, i) => (i ? '<span class="ln-a"></span>' : '') + `<div class="st"><span class="dot">${ic(b.i)}</span><b>${b.t}</b></div>`).join('')}</div></div>`;
       return hd(d) + `<div class="lanes">${d.luong.map(row).join('')}</div>`;
     },
-    /* Video: ảnh bìa như PDF, bấm vào thì phát YouTube ngay trong slide */
+    /* Video: ảnh bìa như PDF, bấm vào thì phát YouTube ngay trong slide.
+       Có d.file (mp4 trong assets/video) thì phát file đó, ảnh bìa d.poster (assets/img/moi), không cần mạng ngoài. */
     video(d) {
+      if (d.file) return hd(d) + `<div class="vid f" data-file="../assets/video/${d.file}" data-poster="${IMG}${d.poster}"><img src="${IMG}${d.poster}" alt=""></div>`;
       const st = d.batDau || 0, url = `https://www.youtube.com/watch?v=${d.yt}${st ? '&t=' + st + 's' : ''}`;
       return hd(d) + `<div class="vid" data-yt="${d.yt}" data-start="${st}"><img src="${IMG}video-poster.webp" alt=""></div>
         <div class="vlink">${ext(url, '▶ Xem video trên YouTube', 'u')}<span>·</span><span>youtube.com/watch?v=${d.yt}</span></div>`;
@@ -137,7 +139,7 @@
   prog.addEventListener('click', e => { const sp = e.target.closest('span'); if (sp) { e.stopPropagation(); go(+sp.dataset.i); } });
 
   let si = -1;
-  function stopVideo(el) { $$('.vid', el).forEach(v => { if (v.querySelector('iframe')) v.innerHTML = `<img src="${IMG}video-poster.webp" alt="">`; }); }
+  function stopVideo(el) { $$('.vid', el).forEach(v => { if (v.querySelector('iframe, video')) v.innerHTML = `<img src="${v.dataset.poster || IMG + 'video-poster.webp'}" alt="">`; }); }
   function go(i) {
     i = Math.max(0, Math.min(SL.length - 1, i));
     if (si >= 0 && i !== si) stopVideo(SL[si]);
@@ -162,6 +164,10 @@
   });
   $('#stage').addEventListener('click', e => {
     const v = e.target.closest('.vid');
+    if (v && v.dataset.file) {
+      if (!v.querySelector('video')) { v.innerHTML = `<video src="${v.dataset.file}" poster="${v.dataset.poster}" controls autoplay playsinline></video>`; v.firstChild.addEventListener('focus', e => e.target.blur()); }
+      return;
+    }
     if (v) { if (!v.querySelector('iframe')) v.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1&rel=0&start=${v.dataset.start}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`; return; }
     if (e.target.closest('a, button, .tr, .prog')) return;
     next();

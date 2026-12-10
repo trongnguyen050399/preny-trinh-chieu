@@ -1,7 +1,8 @@
 /* Mẫu thuyết trình mới · THẨM MỸ VIỆN (đại diện nhóm Cân nhắc nhiều / ngành cần tư vấn).
    Dựng lại 09/12/2026 theo file PDF người dùng gửi "Bài thuyết trình 2 - AI Agent giúp tăng tỉ lệ chốt đơn và doanh số" (6 trang):
      1. Bìa · 2. Hơn 30.000 khách hàng · 3. 4 giai đoạn phễu · 4. Gửi sự kiện mua hàng lên Facebook · 5. Các giải pháp
-     · 6. Tin nhắn bám đuổi (thêm 09/12/2026 theo ảnh đồng nghiệp gửi) · 7. Demo thực tế.
+     · 6. Tin nhắn bám đuổi (thêm 09/12/2026 theo ảnh đồng nghiệp gửi) · 7. Video 30 giây (thêm 10/12/2026, file Drive
+     "video bài thuyết trình 2 (dạng ngang)", nén 1080p vào assets/video) · 8. Demo thực tế.
    Chữ "Soft follow-up" đổi thành "bám đuổi" / "Tin nuôi dưỡng" (quy ước chữ của deck); giai đoạn 2 phễu là "Nuôi dưỡng" theo đồng nghiệp.
    Nút "Vào demo thực tế" mở trang quản lý khách hàng Preny để người thuyết trình chuyển trang nói tiếp. */
 (function () {
@@ -67,6 +68,8 @@
             { t: 'Thứ 5 20:10' },
             { a: 'Preny AI vừa đạt giải thưởng “Giải pháp ứng dụng AI bán hàng hiệu quả cho doanh nghiệp” tại Lễ vinh danh “Thương hiệu xuất sắc châu Á – Thái Bình Dương 2026”.' } ],
         ] },
+
+      { loai: 'video', title: 'AI Agent giúp tăng tỉ lệ chốt đơn và doanh số', file: 'tham-my-vien.mp4', poster: 'video-tham-my-vien.webp', tip: 'Video' },
 
       { loai: 'demo', title: 'Demo thực tế AI bán hàng',
         sub: 'Đào tạo AI chốt sales như một sales chuyên nghiệp – rồi\ntest ngay cách AI trả lời.',
