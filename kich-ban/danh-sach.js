@@ -107,6 +107,7 @@ window.DANH_SACH = [
   { kb: 'ghe-massage-tc', ten: 'Ghế massage (mời lên showroom ngồi thử)', loai: 'cnn', icon: '💆‍♂️', bai2: 'ghe-massage-tc' },
   { kb: 'tran-go-tc', ten: 'Thi công trần gỗ (hẹn khảo sát tận nhà)', loai: 'cnn', icon: '🪵', bai2: 'tran-go-tc' },
   { kb: 'media-tc', ten: 'Dịch vụ media (quay phim, chụp ảnh, video quảng cáo)', loai: 'cnn', icon: '🎬', bai2: 'media-tc' },
+  { kb: 'tung-la-han-tc', ten: 'Tùng la hán, cây cảnh sân vườn (hẹn xem cây)', loai: 'cnn', icon: '🌲', bai2: 'tung-la-han-tc' },
 
   // Tạm ẩn — đã có video, sẽ làm lại bản trình chiếu từng ngành
   { kb: 'du-lich-luu-tru-tc', ten: 'Du lịch, lưu trú', loai: 'tmdt', icon: '🏝️', bai2: 'du-lich-luu-tru-tc', hien: false },   // 23/11/2026 người dùng bỏ, tách thành tour-du-lich-tc + homestay-tc
