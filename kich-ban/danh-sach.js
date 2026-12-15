@@ -109,6 +109,7 @@ window.DANH_SACH = [
   { kb: 'cho-vay-tc', ten: 'Tư vấn vay vốn (tín chấp, thế chấp)', loai: 'cnn', icon: '💼', bai2: 'cho-vay-tc' },
   { kb: 'ghe-massage-tc', ten: 'Ghế massage (mời lên showroom ngồi thử)', loai: 'cnn', icon: '💆‍♂️', bai2: 'ghe-massage-tc' },
   { kb: 'tran-go-tc', ten: 'Thi công trần gỗ (hẹn khảo sát tận nhà)', loai: 'cnn', icon: '🪵', bai2: 'tran-go-tc' },
+  { kb: 'khi-tuoi-hvac-tc', ten: 'HVAC · Cấp khí tươi, lọc không khí và phụ kiện', loai: 'cnn', icon: '🌬️', bai2: 'khi-tuoi-hvac-tc' },
   { kb: 'media-tc', ten: 'Dịch vụ media (quay phim, chụp ảnh, video quảng cáo)', loai: 'cnn', icon: '🎬', bai2: 'media-tc' },
   { kb: 'tung-la-han-tc', ten: 'Tùng la hán, cây cảnh sân vườn (hẹn xem cây)', loai: 'cnn', icon: '🌲', bai2: 'tung-la-han-tc' },
 
