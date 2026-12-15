@@ -98,6 +98,7 @@ window.DANH_SACH = [
   { kb: 'thiet-ke-website-tc', ten: 'Dịch vụ thiết kế website', loai: 'cnn', icon: '💻', bai2: 'thiet-ke-website-tc' },
   { kb: 'to-chuc-su-kien-tc', ten: 'Dịch vụ tổ chức sự kiện', loai: 'cnn', icon: '🎉', bai2: 'to-chuc-su-kien-tc' },
   { kb: 'xe-hoi-tc', ten: 'Showroom xe hơi (mời lái thử)', loai: 'cnn', icon: '🚘', bai2: 'xe-hoi-tc' },
+  { kb: 'gara-o-to-tc', ten: 'Gara xe hơi (mời tới kiểm tra xe)', loai: 'cnn', icon: '🔧', bai2: 'gara-o-to-tc' },
   { kb: 'truong-lien-cap-tc', ten: 'Trường liên cấp song ngữ (Mầm non – Lớp 12)', loai: 'cnn', icon: '🎒', bai2: 'truong-lien-cap-tc' },
   { kb: 'vat-ly-tri-lieu-tc', ten: 'Vật lý trị liệu', loai: 'cnn', icon: '💆', bai2: 'vat-ly-tri-lieu-tc' },
   { kb: 'vat-lieu-xay-dung-tc', ten: 'Vật liệu xây dựng', loai: 'cnn', icon: '🧱', bai2: 'vat-lieu-xay-dung-tc' },
