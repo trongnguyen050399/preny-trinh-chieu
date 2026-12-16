@@ -86,6 +86,7 @@ window.DANH_SACH = [
   { kb: 'salon-toc-tc', ten: 'Salon tóc', loai: 'cnn', icon: '💇‍♀️', bai2: 'salon-toc-tc' },
   { kb: 'tiem-nail-tc', ten: 'Tiệm nail (đặt lịch tới tiệm)', loai: 'cnn', icon: '💅', bai2: 'tiem-nail-tc' },
   { kb: 'do-mat-tc', ten: 'Kính mắt (mời tới cửa hàng đo mắt miễn phí)', loai: 'cnn', icon: '👓', bai2: 'do-mat-tc' },
+  { kb: 'thue-xe-may-ha-giang-tc', ten: 'Cho thuê xe máy tự lái tại Hà Giang', loai: 'cnn', icon: '🛵', bai2: 'thue-xe-may-ha-giang-tc' },
   { kb: 'boxing-tc', ten: 'Khóa học boxing', loai: 'cnn', icon: '🥊', bai2: 'boxing-tc' },
   { kb: 'tiec-luu-dong-tc', ten: 'Nấu cỗ, tiệc lưu động', loai: 'cnn', icon: '🍲', bai2: 'tiec-luu-dong-tc' },
   { kb: 'bat-dong-san-tc', ten: 'Bất động sản, đất nền', loai: 'cnn', icon: '🏡', bai2: 'bat-dong-san-tc' },
