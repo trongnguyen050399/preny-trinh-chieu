@@ -572,7 +572,8 @@
     Object.keys(CONN).forEach(k => $('.conn.' + k, s).setAttribute('d', CONN[k][n5 ? 1 : 0]));
   }
   function applyDeck(it) {
-    loai = (it && it.loai) || 'tmdt';
+    // Ngành TMĐT có người gọi chốt dùng slide lấy SĐT và phân loại khách, giữ nhóm trên menu.
+    loai = it && it.chotQuaSale ? 'cnn' : (it && it.loai) || 'tmdt';
     const K = window.KICH_BAN || {};
     D = Object.assign({ shop: K.shop }, K.deck || {});
     bind(); renderPipe(); renderTags(); renderDash(); renderBot(); renderYC(); renderS50(); renderCapi(); renderAfter(); layoutFeats(); applyType(loai);

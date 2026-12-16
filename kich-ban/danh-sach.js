@@ -50,6 +50,7 @@ window.DANH_SACH = [
   { kb: 'dong-trung-ha-thao-tc', ten: 'Đông trùng hạ thảo', loai: 'tmdt', icon: '🍂', bai2: 'dong-trung-ha-thao-tc' },
   { kb: 'oc-vit-tc', ten: 'Cơ khí, ốc vít các kiểu', loai: 'tmdt', icon: '🔩', bai2: 'oc-vit-tc' },
   { kb: 'ruou-ngoai-tc', ten: 'Rượu ngoại · Vang nhập khẩu (18+)', loai: 'tmdt', icon: '🍷', bai2: 'ruou-ngoai-tc' },
+  { kb: 'nha-xe-tc', ten: 'Nhà xe du lịch · Xe ghép, bao xe, gửi hàng', loai: 'tmdt', chotQuaSale: true, icon: '🚖', bai2: 'nha-xe-tc' },
   { kb: 'nem-tc', ten: 'Nệm', loai: 'tmdt', icon: '🛏️', bai2: 'nem-tc' },
   { kb: 'su-kien-gia-re-tc', ten: 'Dịch vụ sự kiện giá rẻ (sinh nhật)', loai: 'tmdt', icon: '🎈', bai2: 'su-kien-gia-re-tc' },
   { kb: 'camera-tc', ten: 'Camera an ninh (camera wifi)', loai: 'tmdt', icon: '📷', bai2: 'camera-tc' },
