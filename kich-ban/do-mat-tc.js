@@ -2,8 +2,8 @@
 window.KICH_BAN = {
   logo: 'https://preny.ai/images/logo.svg',
   shop: { name: 'Kính Mắt Nắng Mai 27', initials: 'NM' },
-  headline: { pre: 'Preny AI cho cửa hàng kính mắt', em: 'Từ hỏi phí đến hẹn đo mắt' },
-  sub: 'Đo mắt miễn phí tại cửa hàng',
+  headline: { pre: 'Preny AI cho cửa hàng kính mắt', em: 'Từ hỏi giá kính cận đến hẹn đo mắt miễn phí' },
+  sub: 'Kính cận gọng tròn viền mảnh',
   cta: 'Dùng thử miễn phí tại **preny.ai**',
   images: {
     'thu-kinh': 'assets/img/u/1604781099561-c70393a38a6d_800x800.jpg',
@@ -18,25 +18,31 @@ window.KICH_BAN = {
   },
   deck: {
     dashboard: [
-      { ten: 'Đo mắt miễn phí · Minh họa', den: '15/12/2026', khach: 38, tyLe: 0.52 },
+      { ten: 'Kính cận · Minh họa', den: '15/12/2026', khach: 38, tyLe: 0.52 },
       { ten: 'Thay tròng kính · Minh họa', den: '15/12/2026', khach: 26, tyLe: 0.49 },
       { ten: 'Thử gọng mới · Minh họa', den: '15/12/2026', khach: 19, tyLe: 0.43 }
     ],
     chatbot: {
       y: [
-        [ 'Phản hồi khách từ quảng cáo', 'Giải đáp điều kiện đo miễn phí' ],
-        [ 'Ghi nhận nhu cầu', 'Khách muốn giữ lại gọng đang đeo' ],
-        [ 'Mời khách đến đo mắt', 'Xin SĐT và giờ thuận tiện' ],
-        [ 'Nhận ảnh gọng cũ', 'Chuyển nhân viên xem trước' ]
+        [ 'Báo giá rõ từng phần', 'Giá gọng, cặp tròng và cả bộ' ],
+        [ 'Hỏi nhu cầu đeo kính', 'Thói quen, kiểu gọng và ngân sách' ],
+        [ 'Mời đo mắt miễn phí', 'Thử gọng tại cửa hàng, xin giờ ghé và SĐT' ],
+        [ 'Nhận ảnh mẫu khách thích', 'Gửi thông tin đúng mã gọng' ]
       ],
       chat: [
         {
-          ref: { img: 'assets/img/u/1604781099561-c70393a38a6d_800x800.jpg', ten: 'Đo mắt miễn phí tại cửa hàng' }
+          ref: { img: 'assets/img/u/1602703522866-fb486308da5d_800x800.jpg', ten: 'Kính cận gọng tròn viền mảnh' }
         },
-        { kh: 'Chị chỉ đo lại mắt, chưa cắt kính thì mất phí không em?' },
-        { ai: 'Dạ **đo mắt miễn phí** kể cả khi chị chưa mua kính ạ. Chị đang đeo kính rồi phải không ạ?' },
-        { kh: 'Ừ, chị thích gọng này lắm. Nếu thay tròng có giữ gọng lại được ko?' },
-        { ai: 'Chị mang kính cũ qua để bên em kiểm tra gọng nhé. Chị tiện ghé lúc nào ạ?' },
+        { kh: 'Em tư vấn kính cận cho chị với. Mẫu này cả gọng với tròng bao nhiêu em?' },
+        {
+          ai: 'Dạ gọng này **290.000đ**, cặp tròng cận cơ bản từ **250.000đ**. Cả bộ từ **540.000đ** chị nhé. Chị thường đeo kính cả ngày hay chỉ khi làm việc ạ?'
+        },
+        { kh: 'Chị đeo cả ngày, mặt nhỏ, thích gọng mảnh.' },
+        { ai: 'Vậy chị thử mẫu **KL03** viền mảnh trong ảnh nhé. Chị dự tính khoảng bao nhiêu cho cả bộ ạ?' },
+        { kh: 'Khoảng 600k em ạ. Chị cũng không nhớ độ cận hiện tại.' },
+        {
+          ai: 'Chị ghé **đo mắt miễn phí** và thử KL03 nhé. Bên em báo giá tròng theo kết quả đo. Chị tiện ghé lúc nào ạ?'
+        },
         { kh: 'Tầm 6 rưỡi tối thứ Ba nhé.' },
         { ai: 'Chị cho em xin tên và SĐT để nhân viên kiểm tra lịch rồi gọi xác nhận nhé.' },
         { kh: 'Chị Thảo 09xx xxx 716 nhé.' },
@@ -47,8 +53,8 @@ window.KICH_BAN = {
       lead: {
         ten: 'Chị Thảo',
         sdt: '09xx xxx 716',
-        nhuCau: 'Đo lại mắt sau giờ làm. Muốn giữ gọng cũ nếu thay tròng, chưa quyết định mua.',
-        the: [ [ '#DoMat', 'qt' ], [ '#GiuGongCu', 'qt' ], [ 'Đã cho SĐT', 'ht' ] ],
+        nhuCau: 'Đeo kính cả ngày, làm việc máy tính. Mặt nhỏ, thích gọng mảnh. Ngân sách khoảng 600.000đ.',
+        the: [ [ '#KinhCan', 'qt' ], [ '#GongManh', 'qt' ], [ 'Đã cho SĐT', 'ht' ] ],
         lichNhan: 'Giờ khách muốn ghé',
         lich: [ 'Đo mắt miễn phí tại cửa hàng', '18:30 · Thứ Ba 22/12' ],
         sale: 'Chị Hà · Tư vấn viên',
@@ -58,10 +64,10 @@ window.KICH_BAN = {
       },
       anh: {
         img: 'assets/img/u/1602703522866-fb486308da5d_800x800.jpg',
-        nhan: 'Khách gửi ảnh gọng đang đeo',
-        kh: 'Gọng này thay tròng được không em?',
-        ai: 'Em nhận được ảnh rồi ạ. Chị mang theo **kính đang đeo** khi đến đo mắt để kỹ thuật viên kiểm tra gọng trực tiếp nhé.',
-        pill: 'Chuyển ảnh cùng yêu cầu giữ gọng cũ'
+        nhan: 'Khách gửi ảnh mẫu kính',
+        kh: 'Chị thích kiểu viền mảnh như này, giá cả bộ sao em?',
+        ai: 'Dạ đây là gọng **KL03 giá 290.000đ**. Kèm cặp tròng cận cơ bản, cả bộ từ **540.000đ** ạ. Chị muốn ghé thử gọng và đo mắt miễn phí hôm nào?',
+        pill: 'Tách rõ giá gọng và giá cả bộ'
       }
     },
     afterSale: {
@@ -113,15 +119,15 @@ window.KICH_BAN = {
       },
       zbs: {
         ten: 'Hỗ trợ sau buổi đo mắt',
-        mo: 'Nếu cần trao đổi thêm về gọng đang dùng, chị nhắn để bên em kết nối với tư vấn viên nhé.',
+        mo: 'Nếu chị cần hỏi thêm về mẫu KL03 hoặc giá tròng, chị nhắn để bên em kết nối với tư vấn viên nhé.',
         dong: [ [ 'Mã phiếu', 'NM2212' ], [ 'Dịch vụ', 'Đo mắt miễn phí' ], [ 'Tư vấn viên', 'Chị Hà' ] ],
         nut: 'Gửi phản hồi'
       }
     },
-    tieuDe6: 'Từ một câu hỏi về phí đo đến<br><span class="grad">lịch hẹn tại cửa hàng</span>',
+    tieuDe6: 'Từ câu hỏi giá kính cận đến<br><span class="grad">lịch đo mắt miễn phí</span>',
     tinhNang: [
-      [ 'AI giải đáp và mời đo mắt', 'Hỏi giờ muốn ghé, xin SĐT' ],
-      [ 'Bám đuổi theo nhu cầu', 'Gỡ băn khoăn về phí đo và gọng cũ' ],
+      [ 'AI tư vấn kính cận', 'Hỏi nhu cầu, báo giá và mời đến đo' ],
+      [ 'Bám đuổi theo nhu cầu', 'Gửi mẫu gọng mảnh và giải thích giá tròng' ],
       [ 'Chăm sóc sau khi khách ghé', 'Hỏi trải nghiệm, hỗ trợ chỉnh gọng' ],
       [ 'Remarketing qua FMM và ZBS', 'Gửi mẫu gọng theo sở thích' ],
       [ 'Gửi Lead qua Meta CAPI', 'Ghi nhận khách để lại SĐT' ]
@@ -133,25 +139,28 @@ window.KICH_BAN = {
       buoc: [
         {
           t: 'Quảng cáo',
-          d: 'Mời khách tới đo miễn phí',
+          d: 'Thu hút khách đang tìm kính cận',
           icon: 'megaphone',
           own: 'Cửa hàng chạy Ads',
           mock: 'ad',
-          img: 'assets/img/u/1604781099561-c70393a38a6d_800x800.jpg',
-          text: 'Đo mắt miễn phí tại cửa hàng',
+          img: 'assets/img/u/1602703522866-fb486308da5d_800x800.jpg',
+          text: 'Kính cận gọng tròn viền mảnh',
           btn: 'Gửi tin nhắn'
         },
         {
-          t: 'Khách hỏi phí',
-          d: 'Chưa định cắt kính',
+          t: 'Tư vấn kính cận',
+          d: 'Hỏi cách đeo và ngân sách',
           icon: 'chat',
           ai: true,
           mock: 'chat',
-          msgs: [ [ 'kh', 'Chỉ đo thôi có mất phí không?' ], [ 'ai', 'Dạ đo miễn phí, chị chưa cần mua kính ạ.' ] ]
+          msgs: [
+            [ 'kh', 'Cả bộ kính cận giá sao em?' ],
+            [ 'ai', 'Dạ từ 540.000đ. Chị đeo cả ngày hay lúc làm việc ạ?' ]
+          ]
         },
         {
           t: 'Mời đo mắt',
-          d: 'Xin SĐT và giờ muốn ghé',
+          d: 'Mời đo miễn phí, xin SĐT',
           icon: 'phone',
           ai: true,
           chot: true,
@@ -170,7 +179,7 @@ window.KICH_BAN = {
         },
         {
           t: 'Tới cửa hàng',
-          d: 'Đo mắt và kiểm tra gọng cũ',
+          d: 'Đo mắt và thử gọng KL03',
           icon: 'users',
           mock: 'img',
           img: 'assets/img/u/1486250944723-86bca2b15b06_800x800.jpg',
@@ -195,55 +204,55 @@ window.KICH_BAN = {
       shopB: 'Cửa hàng B',
       cmpSai: [
         'Khách im → hỏi “Chị chốt kính chưa?”',
-        'Khách chỉ muốn đo lại mắt',
-        'Chưa giải đáp lo ngại phải mua kính'
+        'Bỏ qua kiểu gọng khách thích',
+        'Khách chưa rõ giá đã gồm tròng chưa'
       ],
       cmpDung: [
-        'Thẻ <b>#DoMat</b> → nói rõ đo miễn phí kể cả khi chưa mua',
-        'Thẻ <b>#GiuGongCu</b> → mời mang kính đang đeo tới kiểm tra',
-        'Xin giờ khách tiện ghé sau khi tan làm'
+        'Thẻ <b>#GongManh</b> → gửi mẫu KL03 để khách xem kỹ',
+        'Thẻ <b>#HoiGia</b> → báo riêng giá gọng và cặp tròng',
+        'Mời khách tới đo miễn phí rồi thử gọng'
       ],
-      hoi: 'Chỉ đo mắt có mất phí không?',
-      traLoiThuong: 'Chị cứ đến cửa hàng nhé.',
+      hoi: 'Kính cận này giá cả bộ sao em?',
+      traLoiThuong: 'Gọng 290.000đ chị nhé.',
       nhacChung: 'Chị chốt kính chưa ạ?',
-      refImg: 'assets/img/u/1604781099561-c70393a38a6d_800x800.jpg',
-      refTen: 'Đo mắt miễn phí tại cửa hàng',
+      refImg: 'assets/img/u/1602703522866-fb486308da5d_800x800.jpg',
+      refTen: 'Kính cận gọng tròn viền mảnh',
       vd1: {
-        ten: 'Khách chưa định mua kính',
-        kh: 'Chị muốn đo lại thôi có được không?',
-        ai: 'Dạ được chị nhé. Chị tiện ghé lúc nào ạ?',
-        tag: '🏷 #DoMat',
-        tagNote: 'khách hỏi phí rồi im',
-        nhac: 'Chị Thảo ơi, mình <b>đo miễn phí kể cả khi chưa mua kính</b>. Chị muốn ghé sau giờ làm để em hỏi lịch giúp chị không ạ?',
-        dung: 'Trả lời đúng điều khách còn ngại',
-        khach: '6 rưỡi tối được không em?'
+        ten: 'Khách phân vân về kiểu gọng',
+        kh: 'Mặt chị nhỏ, đeo gọng tròn có to quá không?',
+        ai: 'Chị có thể thử mẫu KL03 viền mảnh ạ.',
+        tag: '🏷 #GongManh',
+        tagNote: 'khách thích gọng mảnh rồi im',
+        nhac: 'Chị ơi, em gửi thêm <b>ảnh gọng KL03</b> nhé. Chị ghé thử để xem độ rộng và phần tựa mũi có vừa không ạ?',
+        dung: 'Gợi ý thử đúng mẫu khách thích',
+        khach: 'Chị qua sau giờ làm nhé.'
       },
       vd2: {
-        ten: 'Khách muốn giữ gọng cũ',
-        kh: 'Có nhất thiết phải đổi gọng không em?',
-        ai: 'Dạ bên em cần xem gọng thực tế trước ạ.',
-        tag: '🏷 #GiuGongCu',
-        tagNote: 'khách chưa muốn đổi gọng',
-        nhac: 'Chị mang theo <b>kính đang dùng</b> nhé. Kỹ thuật viên sẽ kiểm tra xem gọng còn phù hợp để thay tròng không ạ.',
-        dung: 'Nói rõ cần mang gì khi đến đo',
-        khach: 'Vậy mai chị mang kính qua nhé.'
+        ten: 'Khách lo vượt ngân sách',
+        kh: 'Chị có tầm 600 nghìn, đủ cả tròng không?',
+        ai: 'Dạ cả bộ cơ bản từ 540.000đ ạ.',
+        tag: '🏷 #HoiGia',
+        tagNote: 'khách im sau khi hỏi giá',
+        nhac: 'Chị ơi, <b>540.000đ đã gồm gọng và cặp tròng cơ bản</b>. Chị ghé đo mắt miễn phí, bên em báo giá theo kết quả đo trước khi chị quyết định nhé.',
+        dung: 'Giải thích giá khởi điểm và mời tới đo',
+        khach: 'Mai 6 rưỡi tối còn nhận đo không em?'
       }
     },
     binhLuan: {
-      post: '<b>Đo mắt miễn phí tại cửa hàng</b> · Mang theo kính cũ nếu bạn muốn kiểm tra gọng.',
-      img: 'assets/img/u/1604781099561-c70393a38a6d_800x800.jpg',
+      post: '<b>Kính cận KL03</b> · Gọng tròn viền mảnh, thử gọng và đo mắt miễn phí tại cửa hàng.',
+      img: 'assets/img/u/1602703522866-fb486308da5d_800x800.jpg',
       kav: 'MA',
       kten: 'Mai Anh',
-      hoi: 'Chưa mua kính có đo miễn phí được không?',
+      hoi: 'Báo chị giá cả gọng và tròng với!',
       traLoi: 'Mình check ib shop nha',
-      act2: 'Mời khách chọn giờ đo qua inbox',
-      nhan: 'Dạ chị Mai Anh, bên em <b>đo mắt miễn phí</b> kể cả khi chị chưa mua kính. Chị muốn ghé trong giờ làm hay buổi tối ạ?',
+      act2: 'Gửi giá và hỏi nhu cầu qua inbox',
+      nhan: 'Dạ chị Mai Anh, gọng KL03 <b>290.000đ</b>, cặp tròng từ <b>250.000đ</b>. Chị thường đeo kính cả ngày hay lúc làm việc ạ?',
       sp: {
-        ten: 'Đo mắt miễn phí tại cửa hàng',
-        gia: 'Miễn phí',
-        img: 'assets/img/u/1604781099561-c70393a38a6d_800x800.jpg'
+        ten: 'Kính cận gọng tròn viền mảnh',
+        gia: 'Từ 540.000đ',
+        img: 'assets/img/u/1602703522866-fb486308da5d_800x800.jpg'
       },
-      khach: 'Chị ghé sau 6 giờ tối nhé.'
+      khach: 'Chị đeo cả ngày, muốn tìm gọng nhẹ.'
     },
     duLieu: {
       shopA: 'Cửa hàng A',
@@ -263,9 +272,14 @@ window.KICH_BAN = {
           ten: 'Nguyễn Phương Thảo',
           av: 'PT',
           kenh: 'fb',
-          msg: 'Đo xong chị giữ gọng cũ được không?',
+          msg: 'Cả gọng và tròng tầm 600k được ko em?',
           gio: '14:47',
-          tags: [ [ 'FB Ads · Đo mắt', 'ng' ], [ '#DoMat', 'qt' ], [ '#GiuGongCu', 'qt' ], [ 'Đã cho SĐT', 'ht' ] ]
+          tags: [
+            [ 'FB Ads · Kính cận', 'ng' ],
+            [ '#KinhCan', 'qt' ],
+            [ '#GongManh', 'qt' ],
+            [ 'Đã cho SĐT', 'ht' ]
+          ]
         },
         {
           ten: 'Trần Mai',
@@ -306,19 +320,19 @@ window.KICH_BAN = {
         kenh: 'fb',
         sub: 'Messenger · 09xx xxx 716',
         nhom: [
-          [ 'Nguồn', [ [ 'Ads · Đo mắt miễn phí', 'ng' ] ] ],
-          [ 'Quan tâm', [ [ '#DoMat', 'qt' ], [ '#GiuGongCu', 'qt' ] ] ],
+          [ 'Nguồn', [ [ 'Ads · Kính cận KL03', 'ng' ] ] ],
+          [ 'Quan tâm', [ [ '#KinhCan', 'qt' ], [ '#GongManh', 'qt' ] ] ],
           [ 'Hành trình', [ [ 'Nhắn 16/12', 'ht' ], [ 'Cho SĐT 21/12', 'ht' ] ] ],
           [ 'Tư vấn', [ [ 'Hà đã xác nhận', 'sa' ] ] ],
           [ 'Giờ đo', [ [ '18h30 ngày 22/12', 'ht' ] ] ]
         ],
-        ghiChu: 'Đo lại mắt sau giờ làm. Muốn giữ gọng cũ nếu thay tròng, chưa quyết định mua. Chị Hà xác nhận 18h30 thứ Ba 22/12.'
+        ghiChu: 'Đeo kính cả ngày, làm việc máy tính. Mặt nhỏ, thích gọng mảnh. Ngân sách khoảng 600.000đ. Hà xác nhận đo mắt 18h30 thứ Ba 22/12.'
       }
     },
     chotLai: [
       [ 'KHÁCH HÀNG', [ 'Quảng cáo', 'Bình luận', 'Khách gửi ảnh gọng' ] ],
-      [ 'AI CHATBOT', [ 'Giải đáp phí đo', 'Hỏi về kính cũ', 'Xin SĐT và giờ ghé' ] ],
-      [ 'BÁM ĐUỔI', [ '5 tin về buổi đo, gọng cũ và giờ ghé sau khi tan làm' ] ],
+      [ 'AI CHATBOT', [ 'Báo giá gọng và tròng', 'Hỏi nhu cầu, ngân sách', 'Mời đo miễn phí, xin SĐT' ] ],
+      [ 'BÁM ĐUỔI', [ '5 tin về mẫu gọng, giá cả bộ, buổi đo và giờ ghé sau khi tan làm' ] ],
       [ 'TỚI ĐO MẮT', [ 'Nhân viên chốt giờ', 'Đo mắt miễn phí', 'Tư vấn theo kết quả' ] ],
       [ 'QUAY LẠI', [ 'Hỏi trải nghiệm', 'Hỗ trợ chỉnh gọng', 'Mời thử mẫu mới' ] ]
     ]
