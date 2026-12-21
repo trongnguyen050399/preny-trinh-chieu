@@ -76,17 +76,18 @@
   const search = $('#mSearch'), grid = $('#mGrid'), empty = $('#mEmpty'), filtersEl = $('#mFilters');
   let filter = 'all', sel = 0, shown = [];
   const COLS = 5;
+  const thuocNhom = (x, t) => t === 'all' || x.loai === t || (x.ketHop && t === 'cnn');
   function renderFilters() {
-    const count = t => LIST.filter(x => t === 'all' || x.loai === t).length;
+    const count = t => LIST.filter(x => thuocNhom(x, t)).length;
     filtersEl.innerHTML = [['all', 'Tất cả'], ['tmdt', LOAI.tmdt], ['cnn', LOAI.cnn]]
       .map(([k, t]) => `<button data-k="${k}" class="${filter === k ? 'on' : ''}">${t}<b>${count(k)}</b></button>`).join('');
   }
   function renderMenu() {
     const q = norm(search.value);
-    shown = LIST.filter(x => (filter === 'all' || x.loai === filter) && (!q || norm(x.ten).includes(q) || norm(LOAI[x.loai]).includes(q)));
+    shown = LIST.filter(x => thuocNhom(x, filter) && (!q || norm(x.ten).includes(q) || norm(LOAI[x.loai]).includes(q)));
     sel = Math.min(sel, Math.max(0, shown.length - 1));
     grid.innerHTML = shown.map((x, i) => `<button class="mc glass${x.moi ? ' moi' : ''}" style="--i:${i}" data-kb="${x.kb}">${x.moi ? '<span class="m-new">✦ Mẫu mới</span>' : ''}<span class="mi">${x.icon || '💬'}</span>`
-      + `<span><span class="mt">${x.ten.replace(/ (\S+)$/, ' $1')}</span><span class="mg ${x.loai}" data-loai="${x.loai}" title="${filter === x.loai ? 'Bấm để hiện lại tất cả ngành' : 'Bấm để lọc ngành ' + (LOAI[x.loai] || '')}">${LOAI[x.loai] || ''}</span></span>`
+      + `<span><span class="mt">${x.ten.replace(/ (\S+)$/, ' $1')}</span><span class="mg ${x.loai}" data-loai="${x.loai}" title="${filter === x.loai ? 'Bấm để hiện lại tất cả ngành' : 'Bấm để lọc ngành ' + (LOAI[x.loai] || '')}">${x.ketHop ? 'TMĐT + Cân nhắc nhiều' : LOAI[x.loai] || ''}</span></span>`
       + `</button>`).join('');
     empty.classList.toggle('on', !shown.length);
     markSel();
@@ -328,11 +329,11 @@
   const SIDE = [['robot', 'Đào tạo Bot'], ['chat', 'Chat đa kênh', 'Miễn phí'], ['', 'Tin nhắn đa kênh'], ['', 'Tích hợp nền tảng'], ['users', 'AI Mini CRM', 'Miễn phí'],
     ['megaphone', 'Remarketing'], ['layers', 'Đơn hàng', 'HOT'], ['chart', 'Thống kê'], ['clock', 'Hạn mức sử dụng'], ['trend', 'Nâng cấp'], ['message', 'Bài viết'], ['shield', 'Cài đặt']];
   function renderDash() {
-    const L = loai === 'cnn' ? { don: 'Số điện thoại mới', kpi: 'Số điện thoại mới', unit: 'Số điện thoại', rate: 'Tỷ lệ chốt SĐT' }
-      : { don: 'Đơn hàng mới', kpi: 'Số đơn hàng mới', unit: 'Đơn hàng', rate: 'Tỷ lệ chốt đơn' };
     $$('#vDeck .sdash').forEach(s => {
       const c = (D.dashboard || [])[+s.dataset.dash];
       if (!c) { s.innerHTML = ''; return; }
+      const L = (c.loai || loai) === 'cnn' ? { don: 'Số điện thoại mới', kpi: 'Số điện thoại mới', unit: 'Số điện thoại', rate: 'Tỷ lệ chốt SĐT' }
+        : { don: 'Đơn hàng mới', kpi: 'Số đơn hàng mới', unit: 'Đơn hàng', rate: 'Tỷ lệ chốt đơn' };
       const d = dashData(c), [dd, mm, yy] = String(c.den || '21/07/2026').split('/').map(Number);
       const day = i => new Date(yy, mm - 1, dd - i);
       const f2 = x => String(x).padStart(2, '0');
@@ -577,7 +578,9 @@
     const K = window.KICH_BAN || {};
     D = Object.assign({ shop: K.shop }, K.deck || {});
     bind(); renderPipe(); renderTags(); renderDash(); renderBot(); renderYC(); renderS50(); renderCapi(); renderAfter(); layoutFeats(); applyType(loai);
-    typeSlides = ALL.filter(s => (!s.dataset.loai || s.dataset.loai === loai) && (!s.dataset.need || get(D, s.dataset.need) != null));
+    // Bài kết hợp dùng phần chốt đơn TMĐT và phần thẻ, tổng kết của nhóm cân nhắc nhiều.
+    const nhomSlide = it && it.ketHop ? 'cnn' : loai;
+    typeSlides = ALL.filter(s => (!s.dataset.loai || s.dataset.loai === nhomSlide) && (!s.dataset.need || get(D, s.dataset.need) != null));
     applyHidden();
     fitF5(); if (document.fonts) document.fonts.ready.then(fitF5);
   }

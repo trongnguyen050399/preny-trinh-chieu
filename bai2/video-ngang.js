@@ -308,7 +308,7 @@
     car: (b, at) => {
       at(0, () => aiTyping(true));
       at(700, () => { aiTyping(false); addRow('ai', `<div class="car"><div class="car-t">${b.sp.map(x => `<div class="cc"><img src="${IMG(x.img)}" alt=""><em>${esc(x.giam)}</em>
-        <div class="cc-b"><div class="cc-n">${esc(x.ten)}</div><div class="cc-p"><b>${esc(x.gia)}</b><s>${esc(x.cu)}</s></div></div><div class="cc-btn">Mua ngay</div></div>`).join('')}</div>
+        <div class="cc-b"><div class="cc-n">${esc(x.ten)}</div><div class="cc-p"><b>${esc(x.gia)}</b><s>${esc(x.cu)}</s></div></div><div class="cc-btn">${esc(x.nut || 'Mua ngay')}</div></div>`).join('')}</div>
         <div class="car-d"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>`); });
       const lui = (px, dot) => () => { const c = E.body && [...E.body.querySelectorAll('.car')].pop(); if (!c) return; c.querySelector('.car-t').style.transform = `translateX(${px}px)`;
         c.querySelectorAll('.car-d i').forEach((d, i) => d.classList.toggle('on', i === dot)); };
