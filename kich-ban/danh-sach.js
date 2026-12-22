@@ -93,6 +93,7 @@ window.DANH_SACH = [
   { kb: 'boxing-tc', ten: 'Khóa học boxing', loai: 'cnn', icon: '🥊', bai2: 'boxing-tc' },
   { kb: 'tiec-luu-dong-tc', ten: 'Nấu cỗ, tiệc lưu động', loai: 'cnn', icon: '🍲', bai2: 'tiec-luu-dong-tc' },
   { kb: 'bat-dong-san-tc', ten: 'Bất động sản, đất nền', loai: 'cnn', icon: '🏡', bai2: 'bat-dong-san-tc' },
+  { kb: 'nghia-trang-tc', ten: 'Bất động sản nghĩa trang', loai: 'cnn', icon: '🌿', bai2: 'nghia-trang-tc' },
   { kb: 'chung-cu-tc', ten: 'Bất động sản, chung cư', loai: 'cnn', icon: '🏢', bai2: 'chung-cu-tc' },
   { kb: 'bao-hiem-nhan-tho-tc', ten: 'Bảo hiểm nhân thọ', loai: 'cnn', icon: '🛡️', bai2: 'bao-hiem-nhan-tho-tc' },
   { kb: 'dong-phuc-tc', ten: 'Đồng phục', loai: 'cnn', icon: '👕', bai2: 'dong-phuc-tc' },

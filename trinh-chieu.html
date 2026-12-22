@@ -8,7 +8,7 @@
 <script>try { if (localStorage.getItem('preny-giao-dien') === 'sang') document.documentElement.classList.add('sang'); } catch (e) {}</script>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="trinh-chieu.css?v=202612210937">
+<link rel="stylesheet" href="trinh-chieu.css?v=202612221358">
 </head>
 <body>
 <!-- Trang trình chiếu: menu chọn ngành → 6 slide mở đầu → demo AI chat (index.html nhúng bên dưới).
@@ -179,10 +179,10 @@
          trên trang Thống kê Preny (ảnh người dùng gửi 16/11/2026, khoanh đỏ). Vào là hiện hết. Slide bám đuổi ngay sau đó bỏ ô ~50%. -->
     <div class="slide s50">
       <div class="s50-left">
-        <div class="eyebrow" data-f="0"><i data-i="refresh"></i>Khách quay lại mua</div>
-        <div class="s50-num" data-f="0" style="--d:.15s"><b class="grad">50%</b></div>
-        <h2 class="t2" data-f="0" style="--d:.3s">Khách hàng mua hàng hôm nay là <span class="grad">khách hàng đã tương tác ngày hôm trước</span></h2>
-        <p class="s50-p" data-f="0" style="--d:.45s">Khách hiếm khi chốt ngay lần đầu nhắn tin. AI nhắc lại <b>đúng lúc, đúng nhu cầu</b> là kéo được khách quay lại chốt đơn.</p>
+        <div class="eyebrow" data-f="0"><i data-i="refresh"></i><span data-d="traoDoi.nhan">Khách quay lại mua</span></div>
+        <div class="s50-num" data-f="0" style="--d:.15s"><b class="grad" data-d="traoDoi.so">50%</b></div>
+        <h2 class="t2" data-f="0" style="--d:.3s" data-d="traoDoi.h2">Khách hàng mua hàng hôm nay là <span class="grad">khách hàng đã tương tác ngày hôm trước</span></h2>
+        <p class="s50-p" data-f="0" style="--d:.45s" data-d="traoDoi.mo">Khách hiếm khi chốt ngay lần đầu nhắn tin. AI nhắc lại <b>đúng lúc, đúng nhu cầu</b> là kéo được khách quay lại chốt đơn.</p>
       </div>
       <div class="s50-tab" data-f="0" data-a="right" style="--d:.2s" id="s50Tab"></div>
     </div>
@@ -324,10 +324,10 @@
          Bấm 1: khách mua xong → AI gửi ngay 5 thẻ sản phẩm đi kèm để upsell. Bấm 2: chương trình hằng tuần qua Facebook FMM + Zalo ZBS. -->
     <div class="slide sas" data-need="afterSale">
       <div class="cb-left">
-        <div class="eyebrow" data-f="0"><i data-i="heart"></i>Chăm sóc sau bán · After sale</div>
-        <h2 class="t2" data-f="0">Khách đã mua,<br><span class="grad">bán thêm</span> ngay<br>và mỗi tuần</h2>
-        <div class="cbf glass" data-f="0" data-t="0" data-ts="1" style="--d:.15s"><span class="cbi num">1</span><div><b>Ngay khi khách mua</b><small data-d="afterSale.y1">AI gửi tiếp 5 sản phẩm đi kèm để bán thêm (upsell)</small></div></div>
-        <div class="cbf glass" data-f="0" data-t="0" data-ts="2" style="--d:.27s"><span class="cbi num">2</span><div><b>Mỗi tuần một chương trình</b><small data-d="afterSale.y2">Sản phẩm mới về, voucher, bán chạy, giảm giá</small>
+        <div class="eyebrow" data-f="0"><i data-i="heart"></i><span data-d="afterSale.nhan">Chăm sóc sau bán · After sale</span></div>
+        <h2 class="t2" data-f="0" data-d="afterSale.h2">Khách đã mua,<br><span class="grad">bán thêm</span> ngay<br>và mỗi tuần</h2>
+        <div class="cbf glass" data-f="0" data-t="0" data-ts="1" style="--d:.15s"><span class="cbi num">1</span><div><b data-d="afterSale.b1">Ngay khi khách mua</b><small data-d="afterSale.y1">AI gửi tiếp 5 sản phẩm đi kèm để bán thêm (upsell)</small></div></div>
+        <div class="cbf glass" data-f="0" data-t="0" data-ts="2" style="--d:.27s"><span class="cbi num">2</span><div><b data-d="afterSale.b2">Mỗi tuần một chương trình</b><small data-d="afterSale.y2">Sản phẩm mới về, voucher, bán chạy, giảm giá</small>
           <span class="as-ch"><s class="ch fb">f</s>Facebook FMM<s class="ch zalo">Z</s>Zalo ZBS</span></div></div>
       </div>
       <div class="cb-stage">
@@ -492,11 +492,11 @@
 <iframe id="demo" title="Demo AI chat" allow="autoplay; fullscreen"></iframe>
 
 <!-- Mã phiên bản ?v=…: đổi mỗi lần đẩy lên mạng (preny-demo/doi-phien-ban.sh) để trình duyệt không dùng file cũ trong bộ nhớ đệm -->
-<script>window.PRENY_V = '202612210937';</script>
-<script src="kich-ban/danh-sach.js?v=202612210937"></script>
-<script src="assets/offline.js?v=202612210937"></script>
-<script src="demo-doc.js?v=202612210937"></script>
-<script src="trinh-chieu.js?v=202612210937"></script>
-<script src="tinh-nang.js?v=202612210937"></script>
+<script>window.PRENY_V = '202612221358';</script>
+<script src="kich-ban/danh-sach.js?v=202612221358"></script>
+<script src="assets/offline.js?v=202612221358"></script>
+<script src="demo-doc.js?v=202612221358"></script>
+<script src="trinh-chieu.js?v=202612221358"></script>
+<script src="tinh-nang.js?v=202612221358"></script>
 </body>
 </html>
