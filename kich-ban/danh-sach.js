@@ -52,6 +52,7 @@ window.DANH_SACH = [
   { kb: 'ruou-ngoai-tc', ten: 'Rượu ngoại · Vang nhập khẩu (18+)', loai: 'tmdt', icon: '🍷', bai2: 'ruou-ngoai-tc' },
   { kb: 'golf-tc', ten: 'Gậy golf và khóa học golf', loai: 'tmdt', ketHop: true, icon: '⛳', bai2: 'golf-tc' },
   { kb: 'hoa-tuoi-tc', ten: 'Hoa tươi · Hoa sinh nhật', loai: 'tmdt', icon: '💐', bai2: 'hoa-tuoi-tc' },
+  { kb: 'bim-nguoi-lon-tc', ten: 'Bỉm người lớn · Tã cho người cao tuổi', loai: 'tmdt', icon: '🧺', bai2: 'bim-nguoi-lon-tc' },
   { kb: 'nha-xe-tc', ten: 'Cho thuê xe du lịch nguyên chuyến có tài xế', loai: 'tmdt', chotQuaSale: true, icon: '🚙', bai2: 'nha-xe-tc' },
   { kb: 'nem-tc', ten: 'Nệm', loai: 'tmdt', icon: '🛏️', bai2: 'nem-tc' },
   { kb: 'su-kien-gia-re-tc', ten: 'Dịch vụ sự kiện giá rẻ (sinh nhật)', loai: 'tmdt', icon: '🎈', bai2: 'su-kien-gia-re-tc' },
