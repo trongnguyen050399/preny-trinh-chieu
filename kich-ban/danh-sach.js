@@ -26,6 +26,7 @@ window.DANH_SACH = [
   { kb: 'gia-dung-tc', ten: 'Gia dụng', loai: 'tmdt', icon: '🧹', bai2: 'gia-dung-tc' },
   { kb: 'dien-tu-tc', ten: 'Điện tử, điện thoại', loai: 'tmdt', icon: '📱', bai2: 'dien-tu-tc' },
   { kb: 'my-pham-tc', ten: 'Mỹ phẩm', loai: 'tmdt', icon: '💄', bai2: 'my-pham-tc' },
+  { kb: 'nuoc-hoa-tc', ten: 'Nước hoa · Tư vấn mùi hương và chốt đơn', loai: 'tmdt', icon: '🌸', bai2: 'nuoc-hoa-tc' },
   { kb: 'nong-nghiep-tc', ten: 'Nông nghiệp, cây cảnh', loai: 'tmdt', icon: '🌾', bai2: 'nong-nghiep-tc' },
   { kb: 'trang-suc-tc', ten: 'Trang sức', loai: 'tmdt', icon: '💍', bai2: 'trang-suc-tc' },
   { kb: 'xe-dien-tc', ten: 'Xe điện, xe máy', loai: 'tmdt', icon: '🛵', bai2: 'xe-dien-tc' },
