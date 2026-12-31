@@ -8,7 +8,7 @@
 <script>try { if (localStorage.getItem('preny-giao-dien') === 'sang') document.documentElement.classList.add('sang'); } catch (e) {}</script>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="trinh-chieu.css?v=202612301342">
+<link rel="stylesheet" href="trinh-chieu.css?v=202612311327">
 </head>
 <body>
 <!-- Trang trình chiếu: menu chọn ngành → 6 slide mở đầu → demo AI chat (index.html nhúng bên dưới).
@@ -134,13 +134,24 @@
       <div class="cta-wrap"><div class="cta" data-f="7">Xem AI chat thực tế · <span id="ctaKb"></span><b>→</b></div></div>
     </div>
 
+    <div class="slide s-mau" data-need="boMau">
+      <div class="head c" data-f="0"><div class="eyebrow" data-d="boMau.nhan"></div><h2 class="t2" data-d="boMau.tieuDe"></h2></div>
+      <div class="mau-grid">
+        <article class="glass" data-f="0" style="--d:0.00s"><img data-dsrc="boMau.sp.0.img" src="assets/img/logo-white.png" alt=""><h3 data-d="boMau.sp.0.ten"></h3><p data-d="boMau.sp.0.mo"></p></article>
+        <article class="glass" data-f="0" style="--d:0.09s"><img data-dsrc="boMau.sp.1.img" src="assets/img/logo-white.png" alt=""><h3 data-d="boMau.sp.1.ten"></h3><p data-d="boMau.sp.1.mo"></p></article>
+        <article class="glass" data-f="0" style="--d:0.18s"><img data-dsrc="boMau.sp.2.img" src="assets/img/logo-white.png" alt=""><h3 data-d="boMau.sp.2.ten"></h3><p data-d="boMau.sp.2.mo"></p></article>
+        <article class="glass" data-f="0" style="--d:0.27s"><img data-dsrc="boMau.sp.3.img" src="assets/img/logo-white.png" alt=""><h3 data-d="boMau.sp.3.ten"></h3><p data-d="boMau.sp.3.mo"></p></article>
+        <article class="glass" data-f="0" style="--d:0.36s"><img data-dsrc="boMau.sp.4.img" src="assets/img/logo-white.png" alt=""><h3 data-d="boMau.sp.4.ten"></h3><p data-d="boMau.sp.4.mo"></p></article>
+      </div>
+    </div>
+
     <!-- SLIDE (cả 2 nhóm, ngay sau slide 6; cân nhắc nhiều dùng deck.chatbot.lead → màn hình lưu khách thay cho Tạo đơn): Giới thiệu AI chatbot (deck.chatbot, dựng bằng renderBot).
          Vào: 3 ý trả lời ngay tức thì, giữ chân khách, chốt đơn 24/7. Từ 17/11/2026 mỗi lần bấm hiện 1 tin (khách hỏi → AI tư vấn → khách hỏi thêm
          → chốt đơn → AI lên đơn), rồi 1 lần bấm hiện màn hình Tạo đơn tự động, 1 lần thẻ đã tạo đơn, 1 lần case khách gửi hình. Điện thoại đứng yên. -->
     <div class="slide scb" data-need="chatbot">
       <div class="cb-left">
         <div class="eyebrow" data-f="0"><i data-i="robot"></i>AI chatbot Preny</div>
-        <h2 class="t2" data-f="0">Trả lời ngay tức thì,<br>giữ chân khách,<br><span class="grad">chốt đơn 24/7</span></h2>
+        <h2 class="t2" data-f="0" data-d="chatbot.tieuDe">Trả lời ngay tức thì,<br>giữ chân khách,<br><span class="grad">chốt đơn 24/7</span></h2>
         <div class="cbf glass" data-f="0" style="--d:.15s"><span class="cbi"><i data-i="zap"></i></span><div><b data-d="chatbot.y.0.0">Trả lời ngay tức thì, 24/7</b><small data-d="chatbot.y.0.1">Khách nhắn lúc nào, AI trả lời sau 2 giây</small></div></div>
         <div class="cbf glass" data-f="0" style="--d:.27s"><span class="cbi"><i data-i="heart"></i></span><div><b data-d="chatbot.y.1.0">Tư vấn đúng nhu cầu, giữ chân khách</b><small data-d="chatbot.y.1.1">Hỏi lại nhu cầu, trả lời hết câu khách hỏi thêm</small></div></div>
         <div class="cbf glass" data-f="0" style="--d:.39s"><span class="cbi"><i data-i="check"></i></span><div><b data-d="chatbot.y.2.0">Chốt đơn và tự lên đơn</b><small data-d="chatbot.y.2.1">Khách đồng ý là AI tạo đơn ngay trên Preny</small></div></div>
@@ -492,11 +503,11 @@
 <iframe id="demo" title="Demo AI chat" allow="autoplay; fullscreen"></iframe>
 
 <!-- Mã phiên bản ?v=…: đổi mỗi lần đẩy lên mạng (preny-demo/doi-phien-ban.sh) để trình duyệt không dùng file cũ trong bộ nhớ đệm -->
-<script>window.PRENY_V = '202612301342';</script>
-<script src="kich-ban/danh-sach.js?v=202612301342"></script>
-<script src="assets/offline.js?v=202612301342"></script>
-<script src="demo-doc.js?v=202612301342"></script>
-<script src="trinh-chieu.js?v=202612301342"></script>
-<script src="tinh-nang.js?v=202612301342"></script>
+<script>window.PRENY_V = '202612311327';</script>
+<script src="kich-ban/danh-sach.js?v=202612311327"></script>
+<script src="assets/offline.js?v=202612311327"></script>
+<script src="demo-doc.js?v=202612311327"></script>
+<script src="trinh-chieu.js?v=202612311327"></script>
+<script src="tinh-nang.js?v=202612311327"></script>
 </body>
 </html>

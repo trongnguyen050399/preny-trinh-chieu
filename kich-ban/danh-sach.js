@@ -31,6 +31,7 @@ window.DANH_SACH = [
   { kb: 'trang-suc-tc', ten: 'Trang sức', loai: 'tmdt', icon: '💍', bai2: 'trang-suc-tc' },
   { kb: 'xe-dien-tc', ten: 'Xe điện, xe máy', loai: 'tmdt', icon: '🛵', bai2: 'xe-dien-tc' },
   { kb: 'hen-xem-xe-tc', ten: 'Xe điện, xe máy · Hẹn xem xe tại cửa hàng', loai: 'cnn', icon: '🛵', bai2: 'hen-xem-xe-tc' },
+  { kb: 'pha-le-3d-tc', ten: 'Pha lê 3D · Thiết kế, in và khắc theo yêu cầu', loai: 'cnn', icon: '💎', bai2: 'pha-le-3d-tc' },
   { kb: 'loc-nuoc-tc', ten: 'Máy lọc nước', loai: 'tmdt', icon: '💧', bai2: 'loc-nuoc-tc' },
   { kb: 'banh-keo-tc', ten: 'Bánh kẹo', loai: 'tmdt', icon: '🍬', bai2: 'banh-keo-tc' },
   { kb: 'den-trang-tri-tc', ten: 'Đèn trang trí nội thất', loai: 'tmdt', icon: '💡', bai2: 'den-trang-tri-tc' },

@@ -1330,3 +1330,10 @@ body.menu-on #btnTN, body.demo-on #btnTN { display: none; }
 .mc .m-new { position: absolute; right: 16px; top: 16px; font-size: 16px; font-weight: 700; letter-spacing: .5px; color: #fff; padding: 6px 14px; border-radius: 99px; background: linear-gradient(120deg, #059669, #0284C7); }
 html.sang .mc.moi { border-color: rgba(5, 150, 105, .45); background: linear-gradient(140deg, #ECFDF5, #E0F2FE); }
 html.sang .mc.moi:hover, html.sang .mc.moi.sel { border-color: #059669; box-shadow: 0 0 0 1px rgba(5, 150, 105, .35), 0 22px 50px rgba(5, 150, 105, .18); }
+
+/* Bộ mẫu sản phẩm chỉ hiện khi kịch bản có boMau. */
+.mau-grid { position:absolute; inset:340px 90px auto; display:grid; grid-template-columns:repeat(5,1fr); gap:22px; }
+.mau-grid article { padding:15px 15px 32px; border-radius:28px; }
+.mau-grid img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:18px; display:block; }
+.mau-grid h3 { font-size:31px; line-height:1.18; margin:24px 9px 14px; }
+.mau-grid p { font-size:24px; line-height:1.4; margin:0 9px; color:#deddf4; }
